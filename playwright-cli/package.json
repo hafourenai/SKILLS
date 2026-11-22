@@ -1,0 +1,9 @@
+{
+  "name": "playwright-cli-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-contained Playwright CLI bundled for the playwright-cli skill (OpenCode).",
+  "dependencies": {
+    "@playwright/cli": "^0.1.22"
+  }
+}

@@ -1,8 +1,10 @@
 ---
 name: frontend-design
-description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.
+description: Create distinctive, production-grade frontend interfaces with high design quality. Use when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.
 license: Complete terms in LICENSE.txt
 ---
+
+> Catatan: file ini berada di root repositori dan tidak mengikuti struktur direktori skill OpenCode (`<skill-name>/SKILL.md`). Pertahankan sebagai referensi sumber; untuk memuatnya sebagai skill lokal, tempatkan dalam folder `frontend-design/SKILL.md` dan sertakan aset/lisensi yang diperlukan.
 
 This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
 

@@ -1,94 +1,108 @@
-# 📚 Katalog Skills OpenCode
+# Katalog Skill OpenCode
 
-Koleksi instruksi keahlian (*skills*) yang terpasang di OpenCode untuk membantu berbagai tugas pemrograman, analisis, pembuatan diagram, hingga produktivitas harian.
+Kumpulan skill lokal untuk membantu AI Agent memilih alur kerja, menggunakan referensi, dan menjalankan tugas khusus. Setiap skill disimpan dalam folder sendiri dengan `SKILL.md` sebagai titik masuk.
 
----
+## Menggunakan skill
 
-## 💡 Cara Menggunakan Skill di OpenCode
+- **Otomatis:** jelaskan tugas dengan konteks yang cukup; agent akan memilih skill yang deskripsinya cocok.
+- **Manual:** sebut nama skill, misalnya `Gunakan @systematic-debugging untuk mencari akar masalah ini.`
+- Untuk tugas yang tidak cocok dengan satu skill, agent dapat menggunakan beberapa skill berurutan.
 
-Ada 2 cara praktis untuk menggunakan skill ini:
-1. **Otomatis**: OpenCode akan otomatis mendeteksi dan mengaktifkan skill yang relevan saat Anda memberikan instruksi (misal: Anda minta debug bug aneh, AI otomatis membaca skill `systematic-debugging`).
-2. **Manual (Direkomendasikan jika ingin spesifik)**: Cukup sebut nama skill dengan awalan tanda `@` pada chat Anda.
-   > **Contoh:**  
-   > *"Tolong buatkan diagram sistem backend kita pakai format @excalidraw"*  
-   > *"Kode ini ada error intermittent, coba telusuri pakai @systematic-debugging"*
+Pastikan file `SKILL.md` tiap skill memiliki metadata `name` dan `description` yang jelas. Deskripsi adalah petunjuk utama bagi agent untuk mengenali kapan skill perlu dipakai. Instruksi rinci, referensi, skrip, dan aset sebaiknya tetap berada di folder skill terkait.
 
----
+## Katalog
 
-## 🛠️ Daftar Kategori & Keahlian
+### Rekayasa perangkat lunak
 
-### 💻 1. Pemrograman & Debugging (Software Engineering)
+| Skill | Kegunaan |
+|---|---|
+| `ast-grep` | Pencarian dan perubahan kode berbasis struktur AST. |
+| `code-wiki` | Membuat dokumentasi codebase beserta diagram Mermaid. |
+| `codebase-inspection` | Mengukur bahasa, LOC, dan komposisi codebase. |
+| `requesting-code-review` | Review kualitas dan keamanan sebelum perubahan diajukan. |
+| `simplify-code` | Menyederhanakan perubahan kode yang sudah dibuat. |
+| `spike` | Eksperimen singkat untuk memvalidasi ide teknis. |
+| `subagent-driven-development` | Memecah pekerjaan besar ke sub-agent dengan tahap review. |
+| `systematic-debugging` | Menelusuri bug secara bertahap hingga akar masalah. |
+| `test-driven-development` | Mengembangkan fitur dengan siklus Red-Green-Refactor. |
 
-| Skill | Fungsi Singkat | Kapan Digunakan? |
-| :--- | :--- | :--- |
-| **`systematic-debugging`** | Investigasi bug 4 tahap terstruktur | Saat menghadapi bug rumit. AI dipaksa mencari akar masalah (root cause) sebelum asal mengubah kode. |
-| **`test-driven-development`** | Pendekatan TDD (Red-Green-Refactor) | Saat ingin membuat fitur baru dengan alur: tulis test gagal dulu -> buat implementasi -> refactor. |
-| **`codebase-inspection`** | Analisis kesehatan & metrik codebase | Ingin tahu statistik total baris kode (LOC), proporsi bahasa, atau rasio komentar di repositori. |
-| **`github`** | Otomasi GitHub via CLI (`gh`) | Membuat PR, membaca issue, submit code review, atau mengecek status CI tanpa buka browser. |
-| **`requesting-code-review`** | Review pra-commit & quality check | Mengecek keamanan dan kualitas kode Anda sebelum di-push atau di-merge ke branch utama. |
-| **`simplify-code`** | Merapikan & menyederhanakan kode | Menghapus kode berulang (redundant) atau logika yang terlalu rumit setelah fitur selesai dibuat. |
-| **`spike`** | Riset & prototipe cepat (*throwaway*) | Ingin mencoba ide atau library baru untuk uji kelayakan teknis sebelum komitmen ke codebase utama. |
-| **`subagent-driven-development`** | Eksekusi tugas paralel terstruktur | Memecah tugas besar menjadi sub-tugas yang dikerjakan oleh beberapa sub-agent dengan review bertahap. |
-| **`ast-grep`** | Pencarian kode berbasis struktur AST | Mencari atau mengubah pola sintaksis kode yang kompleks (lebih pintar daripada pencarian Regex biasa). |
-| **`code-wiki`** | Pembuatan dokumentasi otomatis | Mengubah codebase yang ada menjadi dokumentasi wiki lengkap dengan diagram alur (Mermaid). |
+### Web, frontend, dan desain
 
----
+| Skill | Kegunaan |
+|---|---|
+| `frontend-design` | Membangun antarmuka web yang khas dan siap produksi. Definisi skill tersedia di `SKILL.md` root; belum ditempatkan di folder `frontend-design/`. |
+| `frontend-slides` | Membuat presentasi web yang kaya animasi. |
+| `kill-ai-slop` | Mengidentifikasi dan memperbaiki pola visual/copy yang generik. |
+| `playwright-cli` | Otomasi browser, pengujian, dan inspeksi halaman web. |
+| `blocked-page-recovery` | Menangani halaman yang gagal diambil karena 403/429, paywall, WAF, atau bot wall. |
 
-### 🚀 2. DevOps & Web Scraping
+### DevOps dan siklus rilis
 
-| Skill | Fungsi Singkat | Kapan Digunakan? |
-| :--- | :--- | :--- |
-| **`docker-management`** | Kontrol kontainer & Docker Compose | Membangun image, menyalakan/mematikan container, debugging log container, atau merapikan volume. |
-| **`sdlc-review`** | Validasi siklus rilis (SDLC) | Memastikan checklist tahapan sprint, Kanban, atau tiket sudah memenuhi kriteria sebelum deploy. |
-| **`cloudflare-temporary-deploy`** | Uji coba live Cloudflare Worker | Deploy aplikasi ringan atau API mock ke Cloudflare secara sementara tanpa perlu login akun rumit. |
-| **`blocked-page-recovery`** | Mengatasi web scraping yang gagal | Solusi saat mengambil konten web tapi terhalang error 403, 429 (rate limit), WAF, Cloudflare, atau bot detection. |
+| Skill | Kegunaan |
+|---|---|
+| `cloudflare-temporary-deploy` | Menerbitkan Worker sementara untuk pengujian. |
+| `docker-management` | Mengelola container, image, volume, dan Compose. |
+| `github` | Mengelola issue, pull request, review, dan repo dengan GitHub CLI. |
+| `sdlc-review` | Meninjau handoff Kanban dan kesiapan tahapan rilis. |
 
----
+### Diagram, video, dan visual
 
-### 🎨 3. Diagram & Desain Visual
+| Skill | Kegunaan |
+|---|---|
+| `architecture-diagram` | Membuat diagram arsitektur cloud/infra dalam HTML/SVG. |
+| `excalidraw` | Membuat diagram bergaya sketsa dalam format Excalidraw. |
+| `motion-graphic-video` | Membuat video promo motion-graphic dari screenshot, mockup, atau aset merek. |
 
-| Skill | Fungsi Singkat | Kapan Digunakan? |
-| :--- | :--- | :--- |
-| **`architecture-diagram`** | Diagram arsitektur cloud/infra | Membuat visualisasi arsitektur modern bertema gelap (*dark-mode*) berbasis SVG/HTML interaktif. |
-| **`excalidraw`** | Diagram bergaya goresan tangan | Membuat diagram sistem, flowchart, atau sequence diagram berformat JSON yang bisa langsung dibuka di [excalidraw.com](https://excalidraw.com). |
-| **`frontend-design`** | Pembuatan antarmuka web (UI) | Mendesain halaman web atau komponen modern berkualitas tinggi tanpa kesan template AI generik. |
-| **`kill-ai-slop`** | Merapikan gaya desain/copywriting | Menghilangkan elemen visual atau teks yang tampak murahan/khas template bot AI. |
-| **`frontend-slides`** | Presentasi berbasis HTML | Membuat slide deck presentasi interaktif dan animasi cantik berbasis web. |
+### Riset dan produktivitas
 
----
+| Skill | Kegunaan |
+|---|---|
+| `arxiv` | Mencari paper akademis di arXiv. |
+| `competitor-news-monitor` | Merangkum kabar penting perusahaan kompetitor. |
+| `document-to-action-items` | Mengekstrak tugas, tenggat, dan penanggung jawab dari dokumen. |
+| `grounded-citations` | Menyusun jawaban berbasis sumber dan sitasi yang dapat diperiksa. |
+| `obsidian` | Membaca, mencari, dan mengelola catatan Obsidian. |
+| `pdf` | Membaca, mengekstrak, membuat, dan mengolah dokumen PDF. |
 
-### 📑 4. Riset & Produktivitas
+### Keamanan
 
-| Skill | Fungsi Singkat | Kapan Digunakan? |
-| :--- | :--- | :--- |
-| **`document-to-action-items`** | Ekstraksi tugas dari dokumen | Merangkum notulen rapat, kontrak, atau dokumen panjang menjadi to-do list, deadline, dan PIC yang jelas. |
-| **`pdf`** | Olah data file PDF | Membaca PDF, OCR gambar scan, merge beberapa PDF, hingga mengekstrak teks dari laporan PDF. |
-| **`obsidian`** | Sinkronisasi catatan ke Obsidian | Mengelola dan membuat catatan terhubung (Markdown links) langsung ke dalam folder vault Obsidian Anda. |
-| **`arxiv`** | Pencarian riset & paper akademis | Mencari publikasi ilmiah, abstrak penelitian AI/Machine Learning, dan paper terkini dari arXiv. |
-| **`grounded-citations`** | Jawaban berfakta dengan sitasi | Memastikan hasil riset atau penjelasan teknis disertai bukti link dan sumber rujukan yang valid. |
-| **`competitor-news-monitor`** | Pantau pergerakan kompetitor | Membuat ringkasan berita, rilis produk, atau kabar bisnis terbaru dari perusahaan tertentu. |
+| Skill | Kegunaan |
+|---|---|
+| `api-security-testing` | Menguji keamanan API REST, GraphQL, atau gRPC. |
+| `application-security-testing` | Menentukan dan menjalankan pengujian keamanan lintas aset aplikasi. |
+| `ci-security-scanning-with-strix` | Menambahkan pemindaian keamanan ke pipeline CI/CD. |
+| `find-security-vulnerabilities-in-code` | Meninjau kode dan membuktikan kerentanan yang dapat dieksploitasi. |
+| `fix-security-vulnerabilities-with-strix` | Memperbaiki temuan keamanan Strix dan memverifikasi perbaikannya. |
+| `managed-pentesting-with-strix` | Menjalankan pentest terkelola melalui app.strix.ai. |
+| `owasp-top-10-testing` | Menguji aplikasi berdasarkan kategori OWASP Top 10. |
+| `penetration-testing-with-strix` | Pentest aplikasi, API, situs, atau codebase dengan Strix. |
+| `web-app-penetration-testing` | Pengujian black-box menyeluruh untuk aplikasi web. |
 
----
+> Skill keamanan dapat mengirim permintaan aktif atau menguji target. Pastikan target berada dalam cakupan dan Anda memiliki izin sebelum menjalankannya.
 
-### 🛡️ 5. Pengujian Keamanan (Security Testing)
+## Contoh permintaan
 
-| Skill | Fungsi Singkat | Kapan Digunakan? |
-| :--- | :--- | :--- |
-| **`api-security-testing`** | Pentest endpoint REST / GraphQL | Mengecek celah keamanan API seperti BOLA/IDOR, kebocoran data, dan otentikasi. |
-| **`find-security-vulnerabilities-in-code`** | Audit keamanan kode sumber | Mendeteksi SQL Injection, XSS, kebocoran kredensial, atau celah logic di kode lokal. |
-| **`web-app-penetration-testing`** | Pengujian website menyeluruh | Mencari kerentanan web end-to-end lengkap dengan bukti konsep (*proof of concept*). |
-| **`owasp-top-10-testing`** | Pengujian standar OWASP | Mengaudit aplikasi terhadap daftar risiko keamanan 10 besar standar dunia. |
-| **`playwright-cli`** | Otomasi browser & E2E test | Menjalankan pengujian fungsional web di browser sungguhan secara otomatis. |
+- `Gunakan @systematic-debugging untuk mencari akar bug kalkulasi diskon ini.`
+- `Buat diagram sistem ini dengan @architecture-diagram.`
+- `Ekstrak tugas dan tenggat dari SOP ini menggunakan @document-to-action-items.`
+- `Tinjau perubahan terakhir dengan @requesting-code-review.`
+- `Buat video preview produk dari screenshot ini dengan @motion-graphic-video.`
 
----
+## Struktur folder
 
-## 📌 Contoh Perintah Cepat
+```text
+<skill-name>/
+├── SKILL.md          # metadata pemicu dan instruksi utama
+├── references/       # panduan tambahan (opsional)
+├── scripts/          # utilitas yang dipakai skill (opsional)
+├── templates/        # template/aset teks (opsional)
+└── tests/            # pengujian skrip (opsional)
+```
 
-- **Ingin perbaiki bug:**  
-  > *"Tolong bantu telusuri bug ini dengan @systematic-debugging: fungsi kalkulasi diskon menghasilkan nilai minus."*
-- **Ingin buat arsitektur:**  
-  > *"Buatkan arsitektur microservices untuk sistem e-commerce dalam bentuk @architecture-diagram."*
-- **Ingin merapikan dokumen:**  
-  > *"Tolong baca dokumen SOP ini dan ekstrak tugas-tugas pentingnya memakai @document-to-action-items."*
-- **Ingin audit kode sebelum commit:**  
-  > *"Coba review perubahan terakhir di git branch ini dengan @requesting-code-review."*
+Simpan setiap skill baru di `<skill-name>/SKILL.md`, jangan menaruh arsip atau aset lepas di root. Setelah menambahkan skill, perbarui tabel katalog ini dan pastikan nama folder, metadata `name`, serta deskripsi pemicu konsisten.
+
+## Catatan perapihan
+
+- Paket `motion-graphic-video.skill` sudah diekstrak ke folder `motion-graphic-video/` agar instruksi, skrip, referensi, dan aset berada dalam struktur yang mudah dinavigasi.
+- `ui_style_guide.html` masih berupa file lepas di root; tinjau apakah ini aset untuk skill tertentu sebelum memindahkannya.
+- `SKILL.md` root berisi definisi `frontend-design`, bukan skill bernama sesuai folder. Jangan ubah atau hapus tanpa memastikan asal-usul dan lisensinya; pindahkan beserta aset lisensi yang dibutuhkan jika ingin menjadikannya skill lokal.

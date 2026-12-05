@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 UI Styles Documentation</title>
+    <!-- Tailwind untuk struktur layout dasar -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk beberapa style khusus -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Courier+Prime&family=Permanent+Marker&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BASE STYLES */
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        
+        /* PREVIEW CONTAINER DEFAULT */
+        .preview-card {
+            transition: all 0.5s ease;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           1. FILM NOIR
+           ========================================= */
+        .theme-film-noir {
+            background: #111;
+            color: #eee;
+            border: 2px solid #555;
+            padding: 2rem;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.9);
+            font-family: 'Times New Roman', serif;
+            filter: contrast(120%) grayscale(100%);
+        }
+        .theme-film-noir h2 { text-transform: uppercase; letter-spacing: 4px; text-shadow: 2px 2px 4px #000; }
+        .theme-film-noir input { background: transparent; border: none; border-bottom: 2px solid #555; color: white; padding: 10px; width: 100%; outline: none; margin: 15px 0; }
+        .theme-film-noir button { background: #333; color: white; border: 1px solid #777; padding: 10px 20px; text-transform: uppercase; cursor: pointer; box-shadow: 5px 5px 0px #000; }
+
+        /* =========================================
+           2. ART DECO
+           ========================================= */
+        .theme-art-deco {
+            background: #1a1a1a;
+            color: #d4af37; /* Gold */
+            border: 4px solid #d4af37;
+            padding: 2rem;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            outline: 2px solid #1a1a1a;
+            outline-offset: -10px;
+        }
+        .theme-art-deco::before { content: ""; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border: 1px solid #d4af37; pointer-events: none; }
+        .theme-art-deco h2 { text-align: center; font-size: 1.8rem; border-bottom: 2px solid #d4af37; padding-bottom: 10px; }
+        .theme-art-deco input { background: #2a2a2a; border: 1px solid #d4af37; color: #d4af37; padding: 10px; width: 100%; margin: 15px 0; }
+        .theme-art-deco button { background: linear-gradient(45deg, #d4af37, #f3e5ab); color: #1a1a1a; border: none; padding: 10px 20px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase;}
+
+        /* =========================================
+           3. MEMPHIS
+           ========================================= */
+        .theme-memphis {
+            background: #ffffff;
+            color: #000;
+            border: 4px solid #000;
+            padding: 2rem;
+            box-shadow: 10px 10px 0px #ff0055, 20px 20px 0px #00e5ff;
+            border-radius: 0;
+            font-family: 'Helvetica Black', sans-serif;
+            font-weight: bold;
+            background-image: radial-gradient(#000 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+        .theme-memphis h2 { background: #ffff00; display: inline-block; padding: 5px 10px; border: 3px solid #000; transform: rotate(-3deg); }
+        .theme-memphis p { background: white; padding: 10px; border: 2px solid #000; margin-top: 15px;}
+        .theme-memphis input { border: 3px solid #000; padding: 10px; width: 100%; margin: 15px 0; background: #fff; }
+        .theme-memphis button { background: #00e5ff; color: #000; border: 4px solid #000; padding: 10px 20px; box-shadow: 5px 5px 0px #000; cursor: pointer; transition: transform 0.1s; font-weight: 900; }
+        .theme-memphis button:active { transform: translate(5px, 5px); box-shadow: 0px 0px 0px #000; }
+
+        /* =========================================
+           4. RETRO 70s
+           ========================================= */
+        .theme-retro-70s {
+            background: #d97925;
+            color: #3b2818;
+            padding: 2rem;
+            border-radius: 30px;
+            border: 10px solid #8c3f15;
+            font-family: 'Cooper Black', serif; /* Fallback to serif */
+            box-shadow: inset 0 0 0 10px #e6a756, 10px 10px 20px rgba(0,0,0,0.3);
+        }
+        .theme-retro-70s h2 { font-size: 2rem; margin-bottom: 10px; color: #f2e3c6; text-shadow: 2px 2px #8c3f15; }
+        .theme-retro-70s input { background: #f2e3c6; border: 3px solid #8c3f15; padding: 10px; width: 100%; margin: 15px 0; border-radius: 15px; color: #3b2818; font-weight: bold;}
+        .theme-retro-70s button { background: #718224; color: #f2e3c6; border: none; padding: 12px 25px; border-radius: 20px; cursor: pointer; font-size: 1.1rem; box-shadow: 0 5px 0 #4a5711; }
+
+        /* =========================================
+           5. JAPANDI
+           ========================================= */
+        .theme-japandi {
+            background: #f4f1eb;
+            color: #4a4a4a;
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .theme-japandi h2 { font-weight: 300; letter-spacing: 2px; color: #2c2c2c; margin-bottom: 20px; }
+        .theme-japandi input { background: transparent; border: none; border-bottom: 1px solid #d1ccc2; padding: 10px 0; width: 100%; margin: 20px 0; color: #4a4a4a; outline: none; transition: border-color 0.3s;}
+        .theme-japandi input:focus { border-bottom-color: #4a4a4a; }
+        .theme-japandi button { background: #8c8270; color: white; border: none; padding: 10px 30px; border-radius: 2px; cursor: pointer; letter-spacing: 1px; font-weight: 300; transition: background 0.3s;}
+        .theme-japandi button:hover { background: #6b6355; }
+
+        /* =========================================
+           6. RISOGRAPH
+           ========================================= */
+        .theme-risograph {
+            background: #fdf5e6;
+            color: #000;
+            padding: 2rem;
+            border: 2px solid #000;
+            position: relative;
+            isolation: isolate;
+            font-family: 'Courier Prime', monospace;
+        }
+        .theme-risograph::before {
+            content: ''; position: absolute; inset: -5px; background: rgba(255, 0, 100, 0.4); mix-blend-mode: multiply; pointer-events: none; z-index: -1;
+        }
+        .theme-risograph::after {
+            content: ''; position: absolute; inset: 5px -10px -10px 5px; background: rgba(0, 150, 255, 0.4); mix-blend-mode: multiply; pointer-events: none; z-index: -1;
+        }
+        .theme-risograph h2 { font-size: 2rem; color: #ff0055; mix-blend-mode: multiply; margin-bottom: 10px;}
+        .theme-risograph input { background: transparent; border: 2px dashed #000; padding: 10px; width: 100%; margin: 15px 0; }
+        .theme-risograph button { background: #ffeb00; color: #000; border: 2px solid #000; padding: 10px 20px; cursor: pointer; mix-blend-mode: hard-light; font-weight: bold;}
+
+        /* =========================================
+           7. BLUEPRINT
+           ========================================= */
+        .theme-blueprint {
+            background: #1b4b8a;
+            color: #fff;
+            padding: 2rem;
+            border: 2px solid #fff;
+            font-family: 'Space Mono', monospace;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .theme-blueprint h2 { border: 1px solid #fff; display: inline-block; padding: 5px 15px; margin-bottom: 15px; font-weight: normal; letter-spacing: 1px;}
+        .theme-blueprint p { font-size: 0.9rem; }
+        .theme-blueprint input { background: transparent; border: 1px dashed #fff; color: #fff; padding: 10px; width: 100%; margin: 15px 0; outline: none;}
+        .theme-blueprint input::placeholder { color: rgba(255,255,255,0.6); }
+        .theme-blueprint button { background: transparent; color: #fff; border: 2px solid #fff; padding: 10px 20px; cursor: pointer; text-transform: uppercase; }
+        .theme-blueprint button:hover { background: #fff; color: #1b4b8a; }
+
+        /* =========================================
+           8. NEWSPAPER
+           ========================================= */
+        .theme-newspaper {
+            background: #f4f0e6;
+            color: #111;
+            padding: 2rem;
+            border: 1px solid #ccc;
+            font-family: 'Times New Roman', serif;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .theme-newspaper h2 { font-size: 2.5rem; text-align: center; border-bottom: 4px double #111; border-top: 4px double #111; padding: 10px 0; margin-bottom: 15px; font-weight: 900;}
+        .theme-newspaper p { column-count: 2; column-gap: 20px; text-align: justify; font-size: 0.95rem; line-height: 1.4; margin-bottom: 15px;}
+        .theme-newspaper input { border: 1px solid #111; padding: 10px; width: 100%; margin-bottom: 15px; background: transparent;}
+        .theme-newspaper button { background: #111; color: #f4f0e6; border: none; padding: 10px 20px; width: 100%; cursor: pointer; font-family: 'Times New Roman', serif; font-size: 1.1rem;}
+
+        /* =========================================
+           9. HOLOGRAPHIC
+           ========================================= */
+        .theme-holographic {
+            background: linear-gradient(135deg, rgba(255,182,255,0.7) 0%, rgba(182,217,255,0.7) 50%, rgba(182,255,221,0.7) 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.8);
+            font-family: 'Inter', sans-serif;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .theme-holographic h2 { background: -webkit-linear-gradient(45deg, #fff, #e0e0e0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .theme-holographic input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); padding: 10px; width: 100%; margin: 15px 0; border-radius: 10px; color: #fff;}
+        .theme-holographic button { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #333; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(255,154,158,0.4);}
+
+        /* =========================================
+           10. CINEMA MARQUEE
+           ========================================= */
+        .theme-cinema {
+            background: #0a0a0a;
+            color: #fff;
+            padding: 2rem;
+            border: 8px solid #d32f2f;
+            border-radius: 10px;
+            font-family: 'Oswald', sans-serif;
+            position: relative;
+            box-shadow: 0 0 20px #d32f2f, inset 0 0 15px #000;
+        }
+        .theme-cinema::before { content: ''; position: absolute; top: -14px; left: -14px; right: -14px; bottom: -14px; border: 4px dotted #ffeb3b; border-radius: 15px; pointer-events: none; }
+        .theme-cinema h2 { text-align: center; color: #ffeb3b; text-transform: uppercase; font-size: 2.2rem; text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b; letter-spacing: 2px; margin-bottom: 10px;}
+        .theme-cinema input { background: #222; border: 2px solid #555; color: #fff; padding: 10px; width: 100%; margin: 15px 0; font-family: inherit;}
+        .theme-cinema button { background: #d32f2f; color: #fff; border: 2px solid #ffeb3b; padding: 10px 20px; width: 100%; cursor: pointer; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; box-shadow: 0 0 10px #d32f2f;}
+
+        /* =========================================
+           11. LIQUID GLASS
+           ========================================= */
+        .theme-liquid-glass {
+            background: rgba(255, 255, 255, 0.1);
+            color: #000;
+            padding: 2.5rem;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.1), inset 5px 5px 20px rgba(255,255,255,0.5);
+            font-family: 'Inter', sans-serif;
+            background-color: #8ec5fc;
+            background-image: linear-gradient(62deg, #8ec5fc 0%, #e0c3fc 100%);
+        }
+        .theme-liquid-glass h2 { font-weight: 700; color: #333; margin-bottom: 15px;}
+        .theme-liquid-glass input { background: rgba(255,255,255,0.3); border: none; padding: 12px; width: 100%; margin: 15px 0; border-radius: 30px; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05); color: #333; outline:none;}
+        .theme-liquid-glass button { background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.8); color: #333; padding: 10px 25px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s;}
+        .theme-liquid-glass button:hover { background: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+        /* =========================================
+           12. MATERIAL YOU
+           ========================================= */
+        .theme-material-you {
+            background: #f0e6fa;
+            color: #1d192b;
+            padding: 2rem;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .theme-material-you h2 { font-weight: 500; font-size: 1.5rem; margin-bottom: 15px; color: #4a4458;}
+        .theme-material-you input { background: #eaddff; border: none; border-bottom: 2px solid #6750a4; padding: 16px; border-radius: 4px 4px 0 0; width: 100%; margin: 15px 0; color: #1d192b; outline:none;}
+        .theme-material-you button { background: #6750a4; color: #fff; border: none; padding: 12px 24px; border-radius: 100px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
+
+        /* =========================================
+           13. TERMINAL
+           ========================================= */
+        .theme-terminal {
+            background: #000;
+            color: #00ff00;
+            padding: 2rem;
+            border: 2px solid #333;
+            font-family: 'Courier Prime', monospace;
+            box-shadow: 0 0 10px rgba(0,255,0,0.2);
+        }
+        .theme-terminal h2 { font-size: 1.2rem; border-bottom: 1px dashed #00ff00; padding-bottom: 10px; margin-bottom: 15px; }
+        .theme-terminal h2::before { content: "> "; }
+        .theme-terminal h2::after { content: "_"; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .theme-terminal input { background: transparent; border: none; border-bottom: 1px solid #00ff00; color: #00ff00; padding: 10px 0; width: 100%; margin: 15px 0; outline: none; font-family: inherit;}
+        .theme-terminal button { background: transparent; color: #00ff00; border: 1px solid #00ff00; padding: 8px 16px; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s;}
+        .theme-terminal button:hover { background: #00ff00; color: #000; }
+
+        /* =========================================
+           14. HAND DRAWN
+           ========================================= */
+        .theme-hand-drawn {
+            background: #fff;
+            color: #222;
+            padding: 2rem;
+            border: 3px solid #222;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            font-family: 'Permanent Marker', cursive;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+        }
+        .theme-hand-drawn h2 { font-size: 2rem; transform: rotate(-2deg); margin-bottom: 15px;}
+        .theme-hand-drawn p { font-family: 'Inter', sans-serif; font-weight: 500; }
+        .theme-hand-drawn input { background: transparent; border: 2px solid #222; border-radius: 15px 225px 15px 255px/255px 15px 225px 15px; padding: 10px; width: 100%; margin: 15px 0; font-family: 'Inter', sans-serif;}
+        .theme-hand-drawn button { background: #ffeb3b; color: #222; border: 3px solid #222; padding: 10px 20px; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; cursor: pointer; font-family: inherit; font-size: 1.2rem;}
+
+        /* =========================================
+           15. Y2K CHROME
+           ========================================= */
+        .theme-y2k {
+            background: linear-gradient(135deg, #e0e0e0, #ffffff, #999999);
+            color: #111;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #fff;
+            font-family: 'Syne', sans-serif;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 2px 10px #fff;
+            text-align: center;
+        }
+        .theme-y2k h2 { font-size: 2rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.8); margin-bottom: 15px; text-transform: lowercase;}
+        .theme-y2k input { background: #fff; border: inset 3px #ccc; padding: 10px; width: 100%; margin: 15px 0; border-radius: 8px; color: #333; font-family: 'Inter', sans-serif;}
+        .theme-y2k button { background: linear-gradient(to bottom, #fff, #aaa); color: #000; border: outset 3px #ddd; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; letter-spacing: 1px; width: 100%; text-transform: uppercase;}
+        .theme-y2k button:active { border: inset 3px #ddd; }
+
+        /* =========================================
+           16. BAUHAUS
+           ========================================= */
+        .theme-bauhaus {
+            background: #f4f4f4;
+            color: #111;
+            padding: 2rem;
+            border: 8px solid #111;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .theme-bauhaus::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: #d32f2f; border-radius: 50%; z-index: 0; }
+        .theme-bauhaus::before { content: ''; position: absolute; bottom: -10px; left: -10px; width: 150px; height: 40px; background: #1976d2; transform: rotate(-45deg); z-index: 0; }
+        .theme-bauhaus > * { position: relative; z-index: 1; }
+        .theme-bauhaus h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -1px; text-transform: lowercase;}
+        .theme-bauhaus input { background: #fff; border: 4px solid #111; padding: 10px; width: 100%; margin: 15px 0; outline: none; border-radius: 0;}
+        .theme-bauhaus button { background: #fbc02d; color: #111; border: 4px solid #111; padding: 10px 20px; font-weight: 900; cursor: pointer; font-size: 1.1rem; border-radius: 0;}
+
+        /* =========================================
+           17. PIXEL ART
+           ========================================= */
+        .theme-pixel {
+            background: #2b2b2b;
+            color: #fff;
+            padding: 2rem;
+            border: 4px solid #fff;
+            font-family: 'Press Start 2P', monospace;
+            box-shadow: 
+                8px 0 0 0 #000, 
+                0 8px 0 0 #000, 
+                -8px 0 0 0 #000, 
+                0 -8px 0 0 #000;
+            margin: 10px;
+        }
+        .theme-pixel h2 { font-size: 1rem; color: #ffcc00; margin-bottom: 20px; line-height: 1.5; text-shadow: 2px 2px #000;}
+        .theme-pixel p { font-size: 0.6rem; line-height: 1.8; margin-bottom: 20px; }
+        .theme-pixel input { background: #000; border: 2px solid #fff; color: #00ff00; padding: 10px; width: 100%; margin-bottom: 15px; font-family: inherit; font-size: 0.6rem;}
+        .theme-pixel button { background: #ff0044; color: #fff; border: 2px solid #fff; padding: 10px; cursor: pointer; font-family: inherit; font-size: 0.7rem; box-shadow: 4px 4px 0 #000;}
+        .theme-pixel button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+
+        /* =========================================
+           18. AURORA GRADIENT
+           ========================================= */
+        .theme-aurora {
+            background: #fff;
+            color: #333;
+            padding: 2rem;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            background-size: 200% 200%;
+            animation: auroraAnim 5s ease infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        @keyframes auroraAnim { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .theme-aurora .inner-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 15px; }
+        .theme-aurora h2 { font-weight: 800; font-size: 1.8rem; background: -webkit-linear-gradient(#4facfe, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .theme-aurora input { background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.1); padding: 12px; width: 100%; margin: 15px 0; border-radius: 8px; outline: none; }
+        .theme-aurora button { background: #333; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: background 0.3s;}
+
+        /* =========================================
+           19. VAPORWAVE
+           ========================================= */
+        .theme-vaporwave {
+            background: #000080;
+            color: #00ffff;
+            padding: 2rem;
+            border: 2px outset #dfdfdf;
+            font-family: 'Times New Roman', serif;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+            background-image: linear-gradient(transparent 50%, rgba(255,0,255,0.2) 50%);
+            background-size: 100% 4px;
+        }
+        .theme-vaporwave h2 { font-size: 2rem; color: #ff00ff; text-shadow: 2px 2px 0px #00ffff; margin-bottom: 15px; letter-spacing: 3px;}
+        .theme-vaporwave input { background: #dfdfdf; border: 2px inset #fff; color: #000; padding: 8px; width: 100%; margin: 15px 0; font-family: 'Courier Prime', monospace;}
+        .theme-vaporwave button { background: #c0c0c0; color: #000; border: 2px outset #fff; padding: 8px 20px; cursor: pointer; font-family: inherit; font-weight: bold; box-shadow: 2px 2px 0px #000;}
+        .theme-vaporwave button:active { border-style: inset; }
+
+        /* =========================================
+           20. MANGA
+           ========================================= */
+        .theme-manga {
+            background: #fff;
+            color: #000;
+            padding: 2rem;
+            border: 5px solid #000;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            background-image: radial-gradient(#000 10%, transparent 11%), radial-gradient(#000 10%, transparent 11%);
+            background-size: 10px 10px;
+            background-position: 0 0, 5px 5px;
+        }
+        .theme-manga .inner-card { background: #fff; padding: 1.5rem; border: 3px solid #000; position: relative; z-index: 1;}
+        .theme-manga h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; font-style: italic; -webkit-text-stroke: 1px #fff;}
+        .theme-manga p { font-weight: bold; border-left: 4px solid #000; padding-left: 10px; }
+        .theme-manga input { background: transparent; border: 2px solid #000; padding: 10px; width: 100%; margin: 15px 0; font-weight: bold;}
+        .theme-manga button { background: #000; color: #fff; border: none; padding: 12px 20px; cursor: pointer; font-weight: 900; font-size: 1.2rem; font-style: italic; text-transform: uppercase; clip-path: polygon(0 0, 100% 10%, 90% 100%, 10% 90%); transition: all 0.2s;}
+        .theme-manga button:hover { transform: scale(1.05); }
+
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-100">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200 h-1/3 md:h-full overflow-y-auto shadow-sm flex flex-col">
+        <div class="p-4 border-b border-slate-200 sticky top-0 bg-white z-10">
+            <h1 class="font-bold text-lg text-slate-800">UI Style Guide</h1>
+            <p class="text-xs text-slate-500">20 Design Systems</p>
+        </div>
+        <nav id="nav-menu" class="flex-1 p-2 flex flex-col gap-1">
+            <!-- Nav buttons generated via JS -->
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12 overflow-y-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz48L3N2Zz4=')]">
+        
+        <div class="max-w-2xl w-full text-center mb-8">
+            <h2 id="style-title" class="text-3xl font-bold text-slate-800 mb-2 transition-all">Memuat...</h2>
+            <p id="style-desc" class="text-slate-600 text-sm h-12">Silakan pilih gaya dari menu untuk melihat preview komponen.</p>
+        </div>
+
+        <!-- THE PREVIEW CANVAS -->
+        <div id="preview-container" class="preview-card theme-film-noir">
+            <!-- For Themes that need an inner wrapper (like Aurora or Manga) -->
+            <div id="inner-wrapper" class="w-full h-full">
+                <h2 id="comp-title">Hello World</h2>
+                <p id="comp-desc">This is a description text describing the layout and typography of this component.</p>
+                <input type="text" placeholder="Type something...">
+                <button>Action</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Data 20 Styles UI
+        const stylesData = [
+            { id: 'film-noir', name: '1. Film Noir', class: 'theme-film-noir', desc: 'Kontras tinggi, hitam putih, pencahayaan dramatis, dan tipografi serif klasik layaknya film detektif 1940-an.' },
+            { id: 'art-deco', name: '2. Art Deco', class: 'theme-art-deco', desc: 'Garis geometris yang tegas, warna emas dan hitam, serta tipografi elegan yang merepresentasikan kemewahan 1920-an.' },
+            { id: 'memphis', name: '3. Memphis', class: 'theme-memphis', desc: 'Warna cerah bertabrakan, bentuk geometris abstrak, dan garis luar tebal. Populer di era 1980-an.' },
+            { id: 'retro-70s', name: '4. Retro 70s', class: 'theme-retro-70s', desc: 'Warna-warna bumi (mustard, oranye tua, coklat), sudut membulat, dan tipografi tebal (chunky).' },
+            { id: 'japandi', name: '5. Japandi', class: 'theme-japandi', desc: 'Perpaduan minimalisme Jepang dan fungsionalitas Skandinavia. Warna netral, ruang kosong (whitespace), dan bersih.' },
+            { id: 'risograph', name: '6. Risograph', class: 'theme-risograph', desc: 'Meniru teknik cetak mesin Riso. Overlay warna transparan (multiply), tekstur, dan sedikit ketidaksejajaran cetak.' },
+            { id: 'blueprint', name: '7. Blueprint', class: 'theme-blueprint', desc: 'Latar biru dengan grid putih, tipografi monospace atau tulisan tangan arsitektur, sangat teknikal.' },
+            { id: 'newspaper', name: '8. Newspaper', class: 'theme-newspaper', desc: 'Layout kolom, font serif (Times New Roman), garis pemisah hitam tebal, dan latar warna kertas.' },
+            { id: 'holographic', name: '9. Holographic', class: 'theme-holographic', desc: 'Gradien warna-warni (iridescent) pastel dipadukan dengan efek kaca (glassmorphism).' },
+            { id: 'cinema', name: '10. Cinema Marquee', class: 'theme-cinema', desc: 'Papan nama bioskop retro. Latar gelap, aksen lampu neon berjejer (dotted border), dan teks mencolok.' },
+            { id: 'liquid-glass', name: '11. Liquid Glass', class: 'theme-liquid-glass', desc: 'Bentuk organik bergelombang (fluid) dipadukan dengan efek kaca buram (backdrop-filter) yang transparan.' },
+            { id: 'material-you', name: '12. Material You', class: 'theme-material-you', desc: 'Evolusi Material Design (Google). Sudut sangat membulat, warna pastel yang harmonis, dan ketiadaan border keras.' },
+            { id: 'terminal', name: '13. Terminal', class: 'theme-terminal', desc: 'Antarmuka CLI jadul. Latar hitam, teks monospace hijau neon, dan kursor berkedip.' },
+            { id: 'hand-drawn', name: '14. Hand Drawn', class: 'theme-hand-drawn', desc: 'Bentuk tidak sempurna seolah digambar tangan (menggunakan manipulasi border-radius asimetris) dan font spidol.' },
+            { id: 'y2k', name: '15. Y2K Chrome', class: 'theme-y2k', desc: 'Futurisme awal 2000-an. Gradien perak/metalik baja, font lebar, dan efek timbul (bevel/outset).' },
+            { id: 'bauhaus', name: '16. Bauhaus', class: 'theme-bauhaus', desc: 'Desain rasional berbasis warna primer (merah, biru, kuning), bentuk dasar abstrak, dan tipografi tebal.' },
+            { id: 'pixel', name: '17. Pixel Art', class: 'theme-pixel', desc: 'Estetika game 8-bit. Font pixel, bayangan blok tanpa gradien (solid box-shadow), dan border kotak-kotak.' },
+            { id: 'aurora', name: '18. Aurora Gradient', class: 'theme-aurora', desc: 'Gradien mesh berlapis yang bergerak halus seperti cahaya utara, menaungi elemen UI semi-transparan.' },
+            { id: 'vaporwave', name: '19. Vaporwave', class: 'theme-vaporwave', desc: 'Nostalgia internet 90-an. Gradien cyan/magenta, elemen UI Windows jadul, dan estetika surealis.' },
+            { id: 'manga', name: '20. Manga', class: 'theme-manga', desc: 'Tampilan komik Jepang. Latar pola halftone (titik-titik), garis tebal, hitam putih murni, dan bentuk dinamis.' }
+        ];
+
+        const navMenu = document.getElementById('nav-menu');
+        const previewContainer = document.getElementById('preview-container');
+        const innerWrapper = document.getElementById('inner-wrapper');
+        const styleTitle = document.getElementById('style-title');
+        const styleDesc = document.getElementById('style-desc');
+
+        // Render Sidebar Navigation
+        function renderMenu() {
+            stylesData.forEach((style, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors hover:bg-slate-100 ${index === 0 ? 'bg-slate-800 text-white hover:bg-slate-700' : 'text-slate-700'}`;
+                btn.textContent = style.name;
+                btn.onclick = () => selectStyle(index, btn);
+                navMenu.appendChild(btn);
+            });
+        }
+
+        // Handle Style Selection
+        function selectStyle(index, clickedBtn) {
+            const style = stylesData[index];
+            
+            // Update Active Button Style
+            const allBtns = navMenu.querySelectorAll('button');
+            allBtns.forEach(btn => {
+                btn.className = 'w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors hover:bg-slate-100 text-slate-700';
+            });
+            clickedBtn.className = 'w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors bg-slate-800 text-white hover:bg-slate-700';
+
+            // Update Preview Text Info
+            styleTitle.textContent = style.name.substring(style.name.indexOf('.') + 2); // remove number
+            styleDesc.textContent = style.desc;
+
+            // Apply Theme Classes to Container
+            previewContainer.className = `preview-card ${style.class}`;
+
+            // Handle special wrappers for specific themes
+            if(style.id === 'aurora' || style.id === 'manga') {
+                innerWrapper.className = 'inner-card w-full h-full';
+            } else {
+                innerWrapper.className = 'w-full h-full';
+            }
+        }
+
+        // Initialize App
+        renderMenu();
+        // Select first item manually to set initial state text properly
+        selectStyle(0, navMenu.firstChild);
+
+    </script>
+</body>
+</html>

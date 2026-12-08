@@ -1,0 +1,55 @@
+{
+  "_readme": "OPTIONAL neon preset, not the universal default. Replace all sample times for the prepared song. build/fill modes require aligned or reviewed word timings; LRC alone needs line mode. Add credits only when supplied by the user.",
+  "title": "NEON PRESET - replace all sample times for your song",
+  "paths": {
+    "audio": "audio/song.mp3",
+    "lrc": "audio/song.lrc",
+    "timing": "work/timing.json",
+    "ass": "work/subs.ass",
+    "frames": "frames/f_%04d.png",
+    "out": "out/lyric_video.mp4"
+  },
+  "video": { "w": 1920, "h": 1080, "fps": 24, "bar_ratio": 0.05 },
+  "style": {
+    "font": "Montserrat",
+    "subtitle_mode": "line",
+    "watermark": "",
+    "flashes": [47.8],
+    "fade_in": 0.8,
+    "fade_out": 1.0
+  },
+  "palette": {
+    "base": "#03060d", "navy": "#1e3253", "violet": "#53307e",
+    "magenta": "#ff4fd8", "cyan": "#2fd0ff", "ice": "#bbcbe0"
+  },
+  "sets": [
+    { "id": "A", "start": 0.0,  "end": 15.5, "name": "hero object in a dark alley",
+      "hero": "one iconic object that fits the song (the reference used a glass payphone booth)",
+      "set_dressing": "wet glossy floor, shutters/walls with pink backlight, wall props, floating glass shards, bokeh orbs",
+      "camera": "slow orbit, slight dutch tilt (-6 to -10 deg), rack focus; last 1 s: glowing ring grows to fill frame",
+      "hooks": "vertical stacked text left of hero + one horizontal line above" },
+    { "id": "B", "start": 15.5, "end": 30.2, "name": "night drive",
+      "hero": "a car (or any vehicle) with cyan underglow and red tail lights",
+      "set_dressing": "tunnel/road with ring ribs, lane markings, glossy asphalt for mirrored text",
+      "camera": "tracking + whips, heavy motion blur, radial streaks; cuts every 1.5-3 s on beat",
+      "hooks": "short 2-3 word phrases flying past camera, mirrored in the road" },
+    { "id": "C", "start": 30.2, "end": 41.1, "name": "neon stage",
+      "hero": "chrome bust/statue on a lit round plinth, flanked by two cute props",
+      "set_dressing": "3-4 concentric neon rings as portal backdrop, vertical pink/cyan light pillars, foreground blurred debris",
+      "camera": "low-angle dolly-in, fast whips on the chorus; ends tilting up to a bright spire/ring",
+      "hooks": "text on both pillars + above the portal" },
+    { "id": "D", "start": 41.1, "end": 47.8, "name": "rooftop city",
+      "hero": "helicopter (or drone/ship) hovering; glowing helipad ring in foreground",
+      "set_dressing": "glass towers with lit window bands, haze",
+      "camera": "slow push forward, text laid on building facades in perspective",
+      "hooks": "last phrase of the song, largest text" }
+  ],
+  "endcard": {
+    "start": 48.9, "end": 52.0,
+    "title": "",
+    "line2": "",
+    "line3": "",
+    "line4": "",
+    "scene": "night skyline with small bokeh windows, hero vehicle + hovering craft, vignette"
+  }
+}

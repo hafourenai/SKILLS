@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {FontLoader} from 'three/addons/loaders/FontLoader.js';
+import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280, H = +q.get('h') || 648;
+const CUT_B = 7.3, CUT_C = 12.7, CUT_END = 19.0, DUR = 22.488;
+const PAL = {cyan: 0x2fd0ff, pink: 0xff4fd8, violet: 0x7a3cff, ice: 0xdfe9ff, warm: 0xffb27a};
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(12345);
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = t => t * t * (3 - 2 * t);
+const outBack = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+
+const renderer = new THREE.WebGLRenderer({antialias: false, powerPreference: 'high-performance'});
+renderer.setPixelRatio(1); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x03060d);
+scene.fog = new THREE.FogExp2(0x03060d, 0.03);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 300);
+
+// ---- procedural neon environment (chrome needs something to reflect)
+{
+  const es = new THREE.Scene(); es.background = new THREE.Color(0x02030a);
+  const panel = (c, k, x, y, z, w, h, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide}));
+    m.position.set(x, y, z); m.rotation.y = ry; es.add(m); };
+  panel(PAL.cyan, 2.5, -8, 2, 0, 3, 10, Math.PI / 2); panel(PAL.pink, 2.5, 8, 1, 2, 3, 10, -Math.PI / 2);
+  panel(0xffffff, 3, 0, 9, 0, 14, 3, 0); panel(PAL.violet, 1.2, 0, 2, -9, 14, 6, 0); panel(PAL.pink, 1.2, 0, 1, 9, 10, 2, 0);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(es, 0.03).texture;
+}
+const L1 = new THREE.PointLight(PAL.cyan, 14, 30, 1.6), L2 = new THREE.PointLight(PAL.pink, 14, 30, 1.6), L3 = new THREE.PointLight(PAL.warm, 0, 8, 1.8);
+scene.add(L1, L2, L3, new THREE.AmbientLight(0x202848, 0.25));
+
+// ---- helpers
+const neon = (hex, k = 4) => new THREE.MeshBasicMaterial({color: new THREE.Color(hex).multiplyScalar(k), toneMapped: false});
+const pulseMats = [];
+const pneon = (hex, k = 4) => { const m = neon(hex, k); m.userData = {hex, k}; pulseMats.push(m); return m; };
+const chrome = new THREE.MeshStandardMaterial({color: 0xdfe9ff, metalness: 1, roughness: 0.14, envMapIntensity: 1.0, emissive: 0x06182a, emissiveIntensity: 0.4});
+const glass = new THREE.MeshStandardMaterial({color: 0xa8d8ff, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.16, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false});
+const dark = c => new THREE.MeshStandardMaterial({color: c, metalness: 0.3, roughness: 0.6, envMapIntensity: 0.8});
+
+function floorTo(g, w, d, cx = 0, cz = 0, tint = 0x6b7390) {
+  const f = new Reflector(new THREE.PlaneGeometry(w, d), {textureWidth: W >> 1, textureHeight: H >> 1, color: tint, clipBias: 0.003});
+  f.rotation.x = -Math.PI / 2; f.position.set(cx, 0, cz); g.add(f); return f;
+}
+function box(g, mat, x, y, z, w, h, d) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; }
+function ring(g, r, tube, mat, x, y, z) { const m = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 12, 96), mat); m.position.set(x, y, z); g.add(m); return m; }
+function orbs(g, n, bx, by, bz) {
+  const geo = new THREE.SphereGeometry(1, 10, 8), cols = [PAL.cyan, PAL.pink, 0xb9a2ff, 0xffffff], out = [];
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(geo, neon(cols[i % 4], 2)), s = 0.02 + rnd() * 0.05; m.scale.setScalar(s);
+    const b = [(rnd() - .5) * bx, 0.3 + rnd() * by, (rnd() - .5) * bz]; m.userData = {b, p: rnd() * 6.28, sp: 0.3 + rnd() * 0.6}; g.add(m); out.push(m);
+  }
+  return t => out.forEach(m => { const u = m.userData; m.position.set(u.b[0] + Math.sin(t * u.sp + u.p) * .5, u.b[1] + Math.sin(t * u.sp * .8 + u.p) * .35 + t * .05 % 1, u.b[2] + Math.cos(t * u.sp + u.p) * .4); });
+}
+function shards(g, n, bx, by, bz) {
+  const geo = new THREE.ConeGeometry(0.12, 0.8, 4), out = [];
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, glass); m.scale.setScalar(0.6 + rnd());
+    m.userData = {b: [(rnd() - .5) * bx, 0.6 + rnd() * by, (rnd() - .5) * bz], r: [rnd() * 6, rnd() * 6, rnd() * 6], s: [rnd() - .5, rnd() - .5, rnd() - .5]}; g.add(m); out.push(m); }
+  return t => out.forEach(m => { const u = m.userData; m.position.set(u.b[0], u.b[1] + Math.sin(t * .6 + u.r[0]) * .25, u.b[2]); m.rotation.set(u.r[0] + t * u.s[0], u.r[1] + t * u.s[1], u.r[2] + t * u.s[2]); });
+}
+function edgesOf(geo, hex, k = 3) { return new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color: new THREE.Color(hex).multiplyScalar(k), toneMapped: false})); }
+
+// ---- text
+const font = await new FontLoader().loadAsync('./node_modules/three/examples/fonts/helvetiker_bold.typeface.json');
+function textLine(str, size, mat = chrome, depth = 0.14) {
+  const geo = new TextGeometry(str, {font, size, height: depth, depth, curveSegments: 5, bevelEnabled: true, bevelThickness: size * 0.03, bevelSize: size * 0.02, bevelSegments: 2});
+  geo.computeBoundingBox(); const b = geo.boundingBox; geo.translate(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, 0);
+  return new THREE.Mesh(geo, mat);
+}
+function textBlock(str, size, mat) { // lines separated by '/'
+  const g = new THREE.Group(), ls = str.split('/');
+  ls.forEach((s, i) => { const m = textLine(s, size, mat); m.position.y = ((ls.length - 1) / 2 - i) * size * 1.35; g.add(m); });
+  return g;
+}
+const hooks = (await (await fetch('./timing.json')).json()).lines.filter(l => l.hook);
+const beats = (await (await fetch('./beats.json')).json()).beats;
+const hookObjs = hooks.map(l => ({l, g: null, set: l.start < CUT_B ? 'A' : l.start < CUT_C ? 'B' : 'C'}));
+
+// ---- sets
+const sets = {};
+// A: glass bedroom in the rain
+{
+  const g = new THREE.Group(); floorTo(g, 60, 60);
+  const room = new THREE.Group(), bg = new THREE.BoxGeometry(3.4, 2.7, 3.4);
+  const shell = new THREE.Mesh(bg, glass); shell.position.y = 1.35; room.add(shell);
+  const ed = edgesOf(bg, PAL.cyan, 1.8); ed.position.y = 1.35; room.add(ed);
+  box(room, dark(0x1a2040), -0.5, 0.3, 0.3, 1.7, 0.35, 2.3); box(room, dark(0x6a7aa8), -0.5, 0.52, 0.45, 1.6, 0.1, 2.0);
+  box(room, dark(0xb8c4e8), -0.5, 0.64, -0.55, 0.9, 0.16, 0.4);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), neon(PAL.warm, 3)); lamp.position.set(1.15, 1.0, -1.0); room.add(lamp);
+  box(room, neon(PAL.pink, 1.8), 0, 1.6, -1.68, 1.5, 0.05, 0.02); box(room, neon(PAL.pink, 1.8), 0, 2.3, -1.68, 1.5, 0.05, 0.02);
+  box(room, neon(PAL.pink, 1.8), -0.75, 1.95, -1.68, 0.05, 0.75, 0.02); box(room, neon(PAL.pink, 1.8), 0.75, 1.95, -1.68, 0.05, 0.75, 0.02);
+  g.add(room);
+  for (let i = 0; i < 6; i++) box(g, neon(i % 2 ? PAL.cyan : PAL.pink, 1.6), -10 + i * 4, 4, -9, 0.07, 8, 0.07);
+  for (let i = 0; i < 9; i++) box(g, neon(PAL.pink, 0.35), 8, 1 + i * 0.28, -2, 0.1, 0.1, 3.6); // shutter
+  const o = orbs(g, 40, 18, 5, 12), s = shards(g, 14, 12, 4, 8);
+  const N = 260, rp = new Float32Array(N * 6), rd = Array.from({length: N}, () => [(rnd() - .5) * 20, rnd() * 9, (rnd() - .5) * 14, 14 + rnd() * 6]);
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+  g.add(new THREE.LineSegments(rg, new THREE.LineBasicMaterial({color: 0x9ad8ff, transparent: true, opacity: 0.4, toneMapped: false})));
+  const portal = ring(g, 1, 0.07, neon(0xffffff, 3), 0, 0, 0); portal.visible = false;
+  sets.A = {g, update(t) {
+    const u = clamp(t / CUT_B), a = THREE.MathUtils.degToRad(lerp(-30, 24, u));
+    cam.fov = 38; cam.position.set(Math.sin(a) * 9.5, 2.0 + .3 * Math.sin(t * .7), Math.cos(a) * 9.5); cam.lookAt(0, 1.3, 0); cam.rotateZ(-0.1);
+    L1.position.set(-5, 3, -3); L2.position.set(5, 2.5, -3); L3.position.set(1.15, 1.0, -1.0); L3.intensity = 5;
+    o(t); s(t);
+    rd.forEach((d, i) => { const y = ((d[1] - d[3] * t) % 9.5 + 9.5) % 9.5; rp.set([d[0], y, d[2], d[0] - 0.02, y + 0.55, d[2]], i * 6); });
+    rg.attributes.position.needsUpdate = true;
+    const w = clamp((t - (CUT_B - 1.0)) / 0.95); portal.visible = w > 0;
+    if (w > 0) { const dir = new THREE.Vector3(); cam.getWorldDirection(dir); portal.position.copy(cam.position).addScaledVector(dir, 3); portal.quaternion.copy(cam.quaternion); portal.scale.setScalar(0.2 + w * w * 2.0); }
+  }};
+}
+// B: ring tunnel fly-through
+{
+  const g = new THREE.Group(); floorTo(g, 40, 220, 0, -80);
+  for (let i = 0; i < 24; i++) { ring(g, 3.3, 0.07, pneon(i % 2 ? PAL.cyan : PAL.pink, 2.2), 0, 3.0, 4 - i * 5); }
+  for (const s of [-1, 1]) { const m = box(g, pneon(s < 0 ? PAL.pink : PAL.cyan, 1.8), s * 4.4, 0.05, -80, 0.08, 0.08, 220); }
+  for (let i = 0; i < 70; i++) { const s = rnd() < .5 ? -1 : 1; box(g, neon(rnd() < .5 ? PAL.cyan : PAL.pink, 1.4), s * (2 + rnd() * 5), 0.3 + rnd() * 5, 6 - rnd() * 130, 0.03, 0.03, 2 + rnd() * 5); }
+  const o = orbs(g, 30, 14, 5, 90);
+  const camZ = lt => 6 - 8 * lt - (lt > 4.9 ? Math.pow(lt - 4.9, 2) * 18 : 0);
+  sets.B = {g, camZ, update(t) {
+    const lt = t - CUT_B; cam.fov = lerp(62, 96, ease(clamp((lt - 4.9) / 0.5))); cam.updateProjectionMatrix();
+    cam.position.set(Math.sin(lt * 1.3) * 0.7, 1.5 + Math.sin(lt * 2) * 0.1, camZ(lt)); cam.lookAt(Math.sin(lt * .9) * .8, 1.9, cam.position.z - 12); cam.rotateZ(Math.sin(lt * 1.1) * 0.06);
+    L1.position.set(-4, 3, cam.position.z - 6); L2.position.set(4, 3, cam.position.z - 10); L3.intensity = 0; o(t);
+  }};
+}
+// C: neon stage
+{
+  const g = new THREE.Group(); floorTo(g, 60, 60);
+  [[4.8, PAL.pink], [4.0, PAL.cyan], [3.2, 0xffffff], [2.4, PAL.violet]].forEach(([r, c], i) => ring(g, r, 0.07, pneon(c, 2.4), 0, 3.4, -9 - i * 0.2));
+  for (const s of [-1, 1]) for (let j = 0; j < 3; j++) box(g, pneon((j + (s > 0)) % 2 ? PAL.pink : PAL.cyan, 2.0), s * (5.2 + j * 1.3), 4, -4 - j * 0.6, 0.14, 8, 0.14);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.4, 0.4, 48), dark(0x10142a)); plinth.position.y = 0.2; g.add(plinth);
+  ring(g, 1.35, 0.04, pneon(PAL.cyan, 2.5), 0, 0.42, 0).rotation.x = Math.PI / 2;
+  const hero = new THREE.Mesh(new THREE.SphereGeometry(0.95, 48, 32), chrome); hero.position.y = 1.55; g.add(hero);
+  const pods = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 16), new THREE.MeshStandardMaterial({color: 0xf2f6ff, metalness: .2, roughness: .25, envMapIntensity: 1.2}));
+    m.scale.set(1, .7, 1); m.position.set(s * 3.1, 0.45, 0.8); g.add(m); ring(g, 0.5, 0.025, neon(PAL.cyan, 2.5), s * 3.1, 0.62, 0.8).rotation.x = Math.PI / 2; return m; });
+  const o = orbs(g, 45, 18, 6, 14), s = shards(g, 14, 14, 5, 8);
+  sets.C = {g, update(t) {
+    const lt = t - CUT_C, u = clamp(lt / (CUT_END - CUT_C));
+    cam.fov = 44; cam.position.set(Math.sin(lt * .6) * 1.6, lerp(0.7, 1.5, u), lerp(10, 6.3, ease(u))); cam.lookAt(0, lerp(2.0, 3.4, u), -4); cam.rotateZ(0.05 * Math.sin(lt));
+    hero.rotation.y = t * 0.8; L1.position.set(-5, 3, 1); L2.position.set(5, 3, 1); L3.intensity = 0; o(t); s(t);
+  }};
+}
+// END: skyline + title card
+{
+  const g = new THREE.Group(); floorTo(g, 80, 80, 0, -10, 0x3c4258);
+  const pts = [], bg = new THREE.BoxGeometry(1, 1, 1), bm = dark(0x080b18);
+  for (let i = 0; i < 60; i++) { const w = 1.6 + rnd() * 2.6, h = 3 + rnd() * 13, x = (rnd() - .5) * 70, z = -22 - rnd() * 18;
+    const m = new THREE.Mesh(bg, bm); m.scale.set(w, h, w); m.position.set(x, h / 2, z); g.add(m);
+    for (let k = 0; k < Math.floor(h * 1.6); k++) pts.push(x + (rnd() - .5) * w * .8, 0.4 + rnd() * h, z + w / 2 + 0.02); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  g.add(new THREE.Points(pg, new THREE.PointsMaterial({color: new THREE.Color(0xffd9a0).multiplyScalar(3), size: 0.17, toneMapped: false})));
+  const o = orbs(g, 24, 30, 8, 20);
+  const hero = new THREE.Mesh(new THREE.SphereGeometry(0.8, 40, 28), chrome); hero.position.set(-5.5, 0.8, -4); g.add(hero);
+  ring(g, 1.5, 0.05, pneon(PAL.cyan, 2.5), -5.5, 0.03, -4).rotation.x = Math.PI / 2;
+  const t1 = textBlock('IF U COULD SEE ME/CRYIN\' IN MY ROOM', 0.72, chrome); t1.position.set(0, 4.3, 0); g.add(t1);
+  const cred = [['ARASH BUANA', 0.3, 2.5], ['3D NEON LYRIC EDIT', 0.2, 1.95], ['MADE WITH CLAUDE X THREE.JS', 0.15, 1.5]].map(([s, z, y]) => { const m = textLine(s, z, neon(0xdfe9ff, 1.1), 0.02); m.position.set(0, y, 0); g.add(m); return m; });
+  const popAt = [0.2, 0.55, 0.8, 1.0];
+  sets.END = {g, update(t) {
+    const lt = t - CUT_END, u = clamp(lt / (DUR - CUT_END));
+    cam.fov = 38; cam.position.set(0, 2.4, lerp(9.5, 7.5, ease(u))); cam.lookAt(0, 3.2, 0); cam.rotation.z = 0;
+    L1.position.set(-6, 4, 6); L2.position.set(6, 4, 6); L3.intensity = 0; o(t); hero.rotation.y = t;
+    [t1, ...cred].forEach((m, i) => { const p = clamp((lt - popAt[i]) / 0.45); m.scale.setScalar(Math.max(0.001, outBack(p))); });
+  }};
+}
+Object.values(sets).forEach(s => scene.add(s.g));
+
+// ---- hooks (3D lyric text)
+const anchors = {
+  A: i => ({pos: [i % 2 ? 2.7 : -2.7, 3.0, 0.6], ry: i % 2 ? -0.3 : 0.3, size: 0.68}),
+  B: (i, l) => ({pos: [i % 2 ? 1.9 : -1.9, 1.9, sets.B.camZ(l.start - CUT_B) - 15], ry: i % 2 ? -0.18 : 0.18, size: 0.85}),
+  C: i => ({pos: [i % 2 ? 4.2 : -4.2, 3.6, -2], ry: i % 2 ? -0.3 : 0.3, size: 1.0}),
+};
+const perSet = {A: 0, B: 0, C: 0};
+hookObjs.forEach(h => { const a = anchors[h.set](perSet[h.set]++, h.l); h.g = textBlock(h.l.hook, a.size, chrome);
+  h.g.position.set(...a.pos); h.g.rotation.y = a.ry; h.base = a.pos; h.g.scale.setScalar(0.001); sets[h.set].g.add(h.g); });
+
+// ---- post
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4}));
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.35, 0.4, 1.0); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function beatPulse(t) { let lo = 0, hi = beats.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (beats[m] <= t) lo = m; else hi = m - 1; }
+  return t < beats[0] ? 0 : Math.exp(-(t - beats[lo]) * 5); }
+
+window.renderFrame = t => {
+  const key = t < CUT_B ? 'A' : t < CUT_C ? 'B' : t < CUT_END ? 'C' : 'END';
+  for (const k in sets) sets[k].g.visible = k === key;
+  sets[key].update(t);
+  scene.fog.density = key === 'END' ? 0.012 : 0.03;
+  const p = beatPulse(t); bloom.strength = 0.3 + 0.22 * p;
+  pulseMats.forEach(m => m.color.set(m.userData.hex).multiplyScalar(m.userData.k * (1 + 0.7 * p)));
+  hookObjs.forEach(h => { if (h.set !== key) return; const a = t - h.l.start, out = h.l.end - t; let s = 0.001;
+    if (a >= 0) s = a < 0.4 ? Math.max(0.001, outBack(a / 0.4)) : 1; if (out < 0.25) s *= Math.max(0.001, out / 0.25); h.g.scale.setScalar(Math.max(0.001, s)); h.g.position.z = h.base[2] + (key === 'B' ? 0 : -0.15 * Math.max(0, a)); });
+  composer.render();
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

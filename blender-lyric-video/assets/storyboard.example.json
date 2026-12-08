@@ -1,0 +1,40 @@
+{
+  "_readme": "Replace audio/lyrics paths and infer language. run_post reads paths/video/style/language; creative, shots and sets guide the agent's Blender build. Times must be filled from the prepared audio, not copied from an example song.",
+  "title": "",
+  "language": null,
+  "paths": {
+    "audio": "audio/song.mp3",
+    "lyrics": "audio/lyrics.txt",
+    "timing": "work/timing.json",
+    "ass": "work/subs.ass",
+    "frames": "frames/final-v1/f_%04d.png",
+    "out": "out/lyric_video.mp4"
+  },
+  "video": {"w": 1920, "h": 1080, "fps": 24, "bar_ratio": 0},
+  "style": {
+    "font": "Arial",
+    "font_scale": 1.4,
+    "subtitle_mode": "line",
+    "watermark": "",
+    "flashes": [],
+    "fade_in": 0,
+    "fade_out": 0
+  },
+  "creative": {
+    "meaning": "",
+    "emotional_arc": [],
+    "direction": "",
+    "motif": "",
+    "palette": [],
+    "lighting": "",
+    "materials": "",
+    "typography": "",
+    "pacing": "",
+    "audio_auditioned": false
+  },
+  "sets": [],
+  "shots": [],
+  "assets": [],
+  "endcard": null,
+  "quality": {"review_file": "qc/review.json", "status": "unreviewed"}
+}

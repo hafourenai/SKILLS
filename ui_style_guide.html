@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>20 UI Styles Documentation</title>
-    <!-- Tailwind untuk struktur layout dasar -->
+    <title>UI Style Guide — 20 Design Systems</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts untuk beberapa style khusus -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Courier+Prime&family=Permanent+Marker&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700&display=swap" rel="stylesheet">
-    
+
+
+
+
+
     <style>
         /* BASE STYLES */
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
-        
+
         /* PREVIEW CONTAINER DEFAULT */
         .preview-card {
             transition: all 0.5s ease;
@@ -397,32 +399,116 @@
         .theme-manga button { background: #000; color: #fff; border: none; padding: 12px 20px; cursor: pointer; font-weight: 900; font-size: 1.2rem; font-style: italic; text-transform: uppercase; clip-path: polygon(0 0, 100% 10%, 90% 100%, 10% 90%); transition: all 0.2s;}
         .theme-manga button:hover { transform: scale(1.05); }
 
+        /* =========================================
+           LOADING ANIMATIONS ? reusable CSS-only components
+           ========================================= */
+        .loading-lab { --loader-ink: #17212b; --loader-accent: #e65f3e; --loader-muted: #d8d5cd; color: var(--loader-ink); }
+        .loading-lab * { box-sizing: border-box; }
+        .loading-lab-header { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; border-bottom:1px solid #d7d4cc; padding-bottom:1rem; }
+        .loading-lab-header h2 { margin:0; font:700 clamp(1.5rem,3vw,2.25rem)/1 'Space Mono',monospace; letter-spacing:-.08em; }
+        .loading-lab-header p { margin:.55rem 0 0; color:#68716f; font: .78rem/1.5 'Space Mono',monospace; }
+        .loading-index { color:#e65f3e; font:700 .72rem 'Space Mono',monospace; letter-spacing:.12em; white-space:nowrap; }
+        .loading-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+        .loading-card { min-height:150px; padding:18px; background:#fff; border:1px solid #e2dfd7; display:flex; flex-direction:column; justify-content:space-between; }
+        .loading-card:nth-child(4n + 2) { background:#f2f0e9; }
+        .loading-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+        .loading-card h3 { margin:0; font:700 .75rem 'Space Mono',monospace; text-transform:uppercase; letter-spacing:.03em; }
+        .loading-card code { color:#a29d91; font: .65rem 'Space Mono',monospace; }
+        .loading-stage { height:76px; display:flex; align-items:center; justify-content:center; color:var(--loader-accent); }
+        .loading-stage [aria-hidden="true"] { display:block; }
+        .loader-ball { width:20px;height:20px;border-radius:50%;background:currentColor;animation:load-bounce .8s cubic-bezier(.36,0,.66,-.56) infinite alternate;box-shadow:0 34px 0 -8px #d8d5cd; }
+        @keyframes load-bounce { to { transform:translateY(-32px); } }
+        .loader-arc { width:38px;height:38px;border:4px solid #dedbd4;border-top-color:currentColor;border-right-color:currentColor;border-radius:50%;animation:load-spin .8s linear infinite; }
+        @keyframes load-spin { to { transform:rotate(360deg); } }
+        .loader-dots { display:flex;gap:8px;align-items:center; }
+        .loader-dots i { width:10px;height:10px;border-radius:50%;background:currentColor;animation:load-dot .72s ease-in-out infinite; }
+        .loader-dots i:nth-child(2){animation-delay:.12s}.loader-dots i:nth-child(3){animation-delay:.24s}
+        @keyframes load-dot { 0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-12px);opacity:1} }
+        .loader-rings { width:44px;height:44px;position:relative; }
+        .loader-rings i { position:absolute;inset:0;border:2px solid currentColor;border-radius:50%;animation:load-ring 1.5s ease-out infinite; }
+        .loader-rings i:nth-child(2){animation-delay:.75s}
+        @keyframes load-ring { 0%{transform:scale(.2);opacity:1}100%{transform:scale(1);opacity:0} }
+        .loader-bar { width:150px;height:5px;background:#dedbd4;overflow:hidden;position:relative; }
+        .loader-bar::after { content:"";position:absolute;inset:0 auto 0 0;width:45%;background:currentColor;animation:load-bar 1.4s ease-in-out infinite; }
+        @keyframes load-bar { 0%{transform:translateX(-110%)}50%{transform:translateX(130%)}100%{transform:translateX(340%)} }
+        .loader-skeleton { width:150px;display:grid;grid-template-columns:30px 1fr;gap:8px; }
+        .loader-skeleton i { display:block;height:9px;background:linear-gradient(100deg,#dcdad4 25%,#fff 45%,#dcdad4 65%);background-size:220% 100%;animation:load-shimmer 1.25s linear infinite; }
+        .loader-skeleton i:first-child{grid-row:span 2;width:30px;height:30px;border-radius:50%}.loader-skeleton i:last-child{width:65%}
+        @keyframes load-shimmer { to { background-position:-220% 0; } }
+        .loader-orbit { width:48px;height:48px;border:1px solid #dfdcd5;border-radius:50%;position:relative;animation:load-spin 1.6s linear infinite; }
+        .loader-orbit::before,.loader-orbit::after { content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:currentColor; }
+        .loader-orbit::before{top:3px;left:6px}.loader-orbit::after{right:0;bottom:9px;width:6px;height:6px;opacity:.55}
+        .loader-eq { height:38px;display:flex;align-items:center;gap:4px; }
+        .loader-eq i { width:5px;height:12px;background:currentColor;animation:load-eq .75s ease-in-out infinite alternate; }
+        .loader-eq i:nth-child(2){animation-delay:.15s}.loader-eq i:nth-child(3){animation-delay:.3s}.loader-eq i:nth-child(4){animation-delay:.45s}.loader-eq i:nth-child(5){animation-delay:.6s}
+        @keyframes load-eq { to { transform:scaleY(2.8); } }
+        .loader-morph { width:34px;height:34px;background:currentColor;animation:load-morph 1.6s ease-in-out infinite; }
+        @keyframes load-morph { 0%,100%{border-radius:3px;transform:rotate(0) scale(.8)}50%{border-radius:50%;transform:rotate(180deg) scale(1.15)} }
+        .loader-liquid { width:32px;height:42px;border:2px solid currentColor;border-radius:4px 4px 10px 10px;position:relative;overflow:hidden; }
+        .loader-liquid::before { content:"";position:absolute;left:-20%;bottom:-12px;width:140%;height:28px;background:currentColor;border-radius:45% 55% 0 0;animation:load-fill 1.4s ease-in-out infinite alternate; }
+        @keyframes load-fill { to { height:48px;transform:rotate(-8deg); } }
+        .loader-grid { display:grid;grid-template-columns:repeat(3,8px);gap:7px; }
+        .loader-grid i { width:8px;height:8px;border-radius:50%;background:currentColor;animation:load-wave 1s ease-in-out infinite; }
+        .loader-grid i:nth-child(3n + 2){animation-delay:.12s}.loader-grid i:nth-child(3n){animation-delay:.24s}
+        @keyframes load-wave { 50%{transform:scale(.45);opacity:.35} }
+        .loader-infinity { width:54px;height:30px;position:relative; }
+        .loader-infinity::before { content:"\221E";position:absolute;inset:-21px 0 0;text-align:center;font:54px/1 'Arial',sans-serif;color:#dedbd4; }
+        .loader-infinity i { position:absolute;width:9px;height:9px;top:10px;left:4px;border-radius:50%;background:currentColor;animation:load-trail 1.5s ease-in-out infinite; }
+        @keyframes load-trail { 0%{left:4px;transform:scale(.7)}25%{left:21px;top:1px}50%{left:40px;top:10px;transform:scale(1)}75%{left:21px;top:20px}100%{left:4px;transform:scale(.7)} }
+        .loader-flip { width:30px;height:30px;background:currentColor;animation:load-flip 1.2s ease-in-out infinite; }
+        @keyframes load-flip { 0%,100%{transform:perspective(80px) rotateX(0) rotateY(0)}50%{transform:perspective(80px) rotateX(180deg) rotateY(0)} }
+        .loader-dna { width:42px;height:48px;position:relative; }
+        .loader-dna i { position:absolute;left:0;right:0;top:var(--y);height:2px;background:#d8d5cd;transform:rotate(var(--tilt)); }
+        .loader-dna i::before,.loader-dna i::after { content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:currentColor;animation:load-dna 1.2s ease-in-out infinite alternate; }
+        .loader-dna i::after { right:0;animation-delay:-1.2s; }
+        .loader-dna i:nth-child(2)::before,.loader-dna i:nth-child(2)::after{animation-delay:-.9s}.loader-dna i:nth-child(3)::before,.loader-dna i:nth-child(3)::after{animation-delay:-.6s}.loader-dna i:nth-child(4)::before,.loader-dna i:nth-child(4)::after{animation-delay:-.3s}
+        @keyframes load-dna { to { transform:translateY(4px) scale(.7);opacity:.5; } }
+        .loader-type { color:currentColor;font:700 1.2rem 'Space Mono',monospace;letter-spacing:.18em; }
+        .loader-type::after { content:"";animation:load-type 1.2s steps(4,end) infinite; }
+        @keyframes load-type { 0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."} }
+        .loader-radar { width:44px;height:44px;border:1px solid #dedbd4;border-radius:50%;position:relative;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 9px,#dedbd4 10px 10.5px); }
+        .loader-radar::before { content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,currentColor 100%);animation:load-spin 1.5s linear infinite; }
+        .loader-radar::after { content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%); }
+        .loader-circle-progress { width:42px;height:42px; }
+        .loader-circle-progress circle { fill:none;stroke:#dedbd4;stroke-width:4; }
+        .loader-circle-progress .progress { stroke:currentColor;stroke-linecap:round;stroke-dasharray:94;stroke-dashoffset:72;transform:rotate(-90deg);transform-origin:50% 50%;animation:load-circle 1.3s ease-in-out infinite; }
+        @keyframes load-circle { 0%{stroke-dashoffset:94;transform:rotate(-90deg)}50%{stroke-dashoffset:18;transform:rotate(150deg)}100%{stroke-dashoffset:94;transform:rotate(270deg)} }
+        .loader-pendulum { width:62px;height:46px;position:relative;border-top:1px solid #d8d5cd; }
+        .loader-pendulum i { position:absolute;left:50%;top:0;width:1px;height:32px;background:currentColor;transform-origin:top;animation:load-swing .9s ease-in-out infinite alternate; }
+        .loader-pendulum i::after { content:"";position:absolute;bottom:-5px;left:-5px;width:11px;height:11px;border-radius:50%;background:currentColor; }
+        @keyframes load-swing { from{transform:rotate(-38deg)}to{transform:rotate(38deg)} }
+        .loader-breathe { width:34px;height:34px;border:3px solid currentColor;border-radius:7px;animation:load-breathe 1.4s ease-in-out infinite; }
+        @keyframes load-breathe { 50%{transform:scale(.58) rotate(45deg);border-radius:50%;opacity:.5} }
+        .loader-spiral { width:42px;height:42px;position:relative;animation:load-spin 2s linear infinite; }
+        .loader-spiral i { position:absolute;width:7px;height:7px;border-radius:50%;background:currentColor;left:calc(50% - 3.5px);top:var(--top);opacity:var(--opacity);transform:translateX(var(--shift)) scale(var(--scale)); }
+        @media (prefers-reduced-motion:reduce) { .loading-lab *, .loading-lab *::before, .loading-lab *::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important; } }
+
     </style>
 </head>
 <body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-100">
 
-    <!-- Sidebar Navigation -->
+
     <aside class="w-full md:w-64 bg-white border-r border-slate-200 h-1/3 md:h-full overflow-y-auto shadow-sm flex flex-col">
         <div class="p-4 border-b border-slate-200 sticky top-0 bg-white z-10">
             <h1 class="font-bold text-lg text-slate-800">UI Style Guide</h1>
             <p class="text-xs text-slate-500">20 Design Systems</p>
         </div>
         <nav id="nav-menu" class="flex-1 p-2 flex flex-col gap-1">
-            <!-- Nav buttons generated via JS -->
+
         </nav>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12 overflow-y-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz48L3N2Zz4=')]">
-        
+
+    <main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12 overflow-y-auto bg-[none]">
+
         <div class="max-w-2xl w-full text-center mb-8">
             <h2 id="style-title" class="text-3xl font-bold text-slate-800 mb-2 transition-all">Memuat...</h2>
             <p id="style-desc" class="text-slate-600 text-sm h-12">Silakan pilih gaya dari menu untuk melihat preview komponen.</p>
         </div>
 
-        <!-- THE PREVIEW CANVAS -->
+
         <div id="preview-container" class="preview-card theme-film-noir">
-            <!-- For Themes that need an inner wrapper (like Aurora or Manga) -->
+
             <div id="inner-wrapper" class="w-full h-full">
                 <h2 id="comp-title">Hello World</h2>
                 <p id="comp-desc">This is a description text describing the layout and typography of this component.</p>
@@ -431,81 +517,41 @@
             </div>
         </div>
 
+
+        <section class="loading-lab w-full max-w-5xl mt-16" aria-labelledby="loading-title">
+            <div class="loading-lab-header">
+                <div>
+                    <h2 id="loading-title">Loading, in motion.</h2>
+                    <p>20 CSS-only patterns — live previews — ready to reuse</p>
+                </div>
+                <span class="loading-index">MOTION STUDIES / 020</span>
+            </div>
+            <div class="loading-grid">
+                <article class="loading-card"><div class="loading-card-top"><h3>01 / Bouncing Ball</h3><code>BOUNCE</code></div><div class="loading-stage"><span class="loader-ball" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>02 / Spinner Arc</h3><code>ROTATE</code></div><div class="loading-stage"><span class="loader-arc" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>03 / Bouncing Dots</h3><code>STAGGER</code></div><div class="loading-stage"><span class="loader-dots" role="img" aria-label="Loading"><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>04 / Pulse Rings</h3><code>RIPPLE</code></div><div class="loading-stage"><span class="loader-rings" role="img" aria-label="Loading"><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>05 / Indeterminate Bar</h3><code>PROGRESS</code></div><div class="loading-stage"><span class="loader-bar" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>06 / Skeleton Shimmer</h3><code>SHIMMER</code></div><div class="loading-stage"><span class="loader-skeleton" role="img" aria-label="Loading"><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>07 / Orbit</h3><code>ORBIT</code></div><div class="loading-stage"><span class="loader-orbit" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>08 / Equalizer</h3><code>AMPLITUDE</code></div><div class="loading-stage"><span class="loader-eq" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>09 / Square Morph</h3><code>MORPH</code></div><div class="loading-stage"><span class="loader-morph" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>10 / Liquid Fill</h3><code>FILL</code></div><div class="loading-stage"><span class="loader-liquid" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>11 / Dot Grid Wave</h3><code>WAVE</code></div><div class="loading-stage"><span class="loader-grid" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>12 / Infinity Trail</h3><code>INFINITY</code></div><div class="loading-stage"><span class="loader-infinity" role="img" aria-label="Loading"><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>13 / Flipping Square</h3><code>FLIP 3D</code></div><div class="loading-stage"><span class="loader-flip" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>14 / DNA Helix</h3><code>HELIX</code></div><div class="loading-stage"><span class="loader-dna" role="img" aria-label="Loading"><i style="--y:5px;--tilt:25deg"></i><i style="--y:16px;--tilt:-25deg"></i><i style="--y:27px;--tilt:25deg"></i><i style="--y:38px;--tilt:-25deg"></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>15 / Typewriter Dots</h3><code>TYPING</code></div><div class="loading-stage"><span class="loader-type" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>16 / Radar Sweep</h3><code>SWEEP</code></div><div class="loading-stage"><span class="loader-radar" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>17 / Circular Progress</h3><code>STROKE</code></div><div class="loading-stage"><svg class="loader-circle-progress" viewBox="0 0 36 36" role="img" aria-label="Loading"><circle cx="18" cy="18" r="15"></circle><circle class="progress" cx="18" cy="18" r="15"></circle></svg></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>18 / Pendulum</h3><code>SWING</code></div><div class="loading-stage"><span class="loader-pendulum" role="img" aria-label="Loading"><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>19 / Breathing Square</h3><code>BREATHE</code></div><div class="loading-stage"><span class="loader-breathe" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>20 / Spiral Galaxy</h3><code>SPIRAL</code></div><div class="loading-stage"><span class="loader-spiral" role="img" aria-label="Loading"><i style="--top:2px;--shift:0px;--scale:.55;--opacity:.45"></i><i style="--top:7px;--shift:7px;--scale:.65;--opacity:.55"></i><i style="--top:15px;--shift:12px;--scale:.75;--opacity:.65"></i><i style="--top:24px;--shift:11px;--scale:.85;--opacity:.75"></i><i style="--top:32px;--shift:4px;--scale:.95;--opacity:.9"></i><i style="--top:32px;--shift:-5px;--scale:1;--opacity:1"></i><i style="--top:24px;--shift:-12px;--scale:.85;--opacity:.8"></i><i style="--top:15px;--shift:-11px;--scale:.7;--opacity:.6"></i></span></div></article>
+            </div>
+        </section>
+
     </main>
 
-    <script>
-        // Data 20 Styles UI
-        const stylesData = [
-            { id: 'film-noir', name: '1. Film Noir', class: 'theme-film-noir', desc: 'Kontras tinggi, hitam putih, pencahayaan dramatis, dan tipografi serif klasik layaknya film detektif 1940-an.' },
-            { id: 'art-deco', name: '2. Art Deco', class: 'theme-art-deco', desc: 'Garis geometris yang tegas, warna emas dan hitam, serta tipografi elegan yang merepresentasikan kemewahan 1920-an.' },
-            { id: 'memphis', name: '3. Memphis', class: 'theme-memphis', desc: 'Warna cerah bertabrakan, bentuk geometris abstrak, dan garis luar tebal. Populer di era 1980-an.' },
-            { id: 'retro-70s', name: '4. Retro 70s', class: 'theme-retro-70s', desc: 'Warna-warna bumi (mustard, oranye tua, coklat), sudut membulat, dan tipografi tebal (chunky).' },
-            { id: 'japandi', name: '5. Japandi', class: 'theme-japandi', desc: 'Perpaduan minimalisme Jepang dan fungsionalitas Skandinavia. Warna netral, ruang kosong (whitespace), dan bersih.' },
-            { id: 'risograph', name: '6. Risograph', class: 'theme-risograph', desc: 'Meniru teknik cetak mesin Riso. Overlay warna transparan (multiply), tekstur, dan sedikit ketidaksejajaran cetak.' },
-            { id: 'blueprint', name: '7. Blueprint', class: 'theme-blueprint', desc: 'Latar biru dengan grid putih, tipografi monospace atau tulisan tangan arsitektur, sangat teknikal.' },
-            { id: 'newspaper', name: '8. Newspaper', class: 'theme-newspaper', desc: 'Layout kolom, font serif (Times New Roman), garis pemisah hitam tebal, dan latar warna kertas.' },
-            { id: 'holographic', name: '9. Holographic', class: 'theme-holographic', desc: 'Gradien warna-warni (iridescent) pastel dipadukan dengan efek kaca (glassmorphism).' },
-            { id: 'cinema', name: '10. Cinema Marquee', class: 'theme-cinema', desc: 'Papan nama bioskop retro. Latar gelap, aksen lampu neon berjejer (dotted border), dan teks mencolok.' },
-            { id: 'liquid-glass', name: '11. Liquid Glass', class: 'theme-liquid-glass', desc: 'Bentuk organik bergelombang (fluid) dipadukan dengan efek kaca buram (backdrop-filter) yang transparan.' },
-            { id: 'material-you', name: '12. Material You', class: 'theme-material-you', desc: 'Evolusi Material Design (Google). Sudut sangat membulat, warna pastel yang harmonis, dan ketiadaan border keras.' },
-            { id: 'terminal', name: '13. Terminal', class: 'theme-terminal', desc: 'Antarmuka CLI jadul. Latar hitam, teks monospace hijau neon, dan kursor berkedip.' },
-            { id: 'hand-drawn', name: '14. Hand Drawn', class: 'theme-hand-drawn', desc: 'Bentuk tidak sempurna seolah digambar tangan (menggunakan manipulasi border-radius asimetris) dan font spidol.' },
-            { id: 'y2k', name: '15. Y2K Chrome', class: 'theme-y2k', desc: 'Futurisme awal 2000-an. Gradien perak/metalik baja, font lebar, dan efek timbul (bevel/outset).' },
-            { id: 'bauhaus', name: '16. Bauhaus', class: 'theme-bauhaus', desc: 'Desain rasional berbasis warna primer (merah, biru, kuning), bentuk dasar abstrak, dan tipografi tebal.' },
-            { id: 'pixel', name: '17. Pixel Art', class: 'theme-pixel', desc: 'Estetika game 8-bit. Font pixel, bayangan blok tanpa gradien (solid box-shadow), dan border kotak-kotak.' },
-            { id: 'aurora', name: '18. Aurora Gradient', class: 'theme-aurora', desc: 'Gradien mesh berlapis yang bergerak halus seperti cahaya utara, menaungi elemen UI semi-transparan.' },
-            { id: 'vaporwave', name: '19. Vaporwave', class: 'theme-vaporwave', desc: 'Nostalgia internet 90-an. Gradien cyan/magenta, elemen UI Windows jadul, dan estetika surealis.' },
-            { id: 'manga', name: '20. Manga', class: 'theme-manga', desc: 'Tampilan komik Jepang. Latar pola halftone (titik-titik), garis tebal, hitam putih murni, dan bentuk dinamis.' }
-        ];
 
-        const navMenu = document.getElementById('nav-menu');
-        const previewContainer = document.getElementById('preview-container');
-        const innerWrapper = document.getElementById('inner-wrapper');
-        const styleTitle = document.getElementById('style-title');
-        const styleDesc = document.getElementById('style-desc');
-
-        // Render Sidebar Navigation
-        function renderMenu() {
-            stylesData.forEach((style, index) => {
-                const btn = document.createElement('button');
-                btn.className = `w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors hover:bg-slate-100 ${index === 0 ? 'bg-slate-800 text-white hover:bg-slate-700' : 'text-slate-700'}`;
-                btn.textContent = style.name;
-                btn.onclick = () => selectStyle(index, btn);
-                navMenu.appendChild(btn);
-            });
-        }
-
-        // Handle Style Selection
-        function selectStyle(index, clickedBtn) {
-            const style = stylesData[index];
-            
-            // Update Active Button Style
-            const allBtns = navMenu.querySelectorAll('button');
-            allBtns.forEach(btn => {
-                btn.className = 'w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors hover:bg-slate-100 text-slate-700';
-            });
-            clickedBtn.className = 'w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors bg-slate-800 text-white hover:bg-slate-700';
-
-            // Update Preview Text Info
-            styleTitle.textContent = style.name.substring(style.name.indexOf('.') + 2); // remove number
-            styleDesc.textContent = style.desc;
-
-            // Apply Theme Classes to Container
-            previewContainer.className = `preview-card ${style.class}`;
-
-            // Handle special wrappers for specific themes
-            if(style.id === 'aurora' || style.id === 'manga') {
-                innerWrapper.className = 'inner-card w-full h-full';
-            } else {
-                innerWrapper.className = 'w-full h-full';
-            }
-        }
-
-        // Initialize App
-        renderMenu();
-        // Select first item manually to set initial state text properly
-        selectStyle(0, navMenu.firstChild);
-
-    </script>
 </body>
 </html>

@@ -1,13 +1,557 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=ui_style_guide.html">
-  <title>UI Style Guide</title>
-  <script>window.location.replace(new URL('ui_style_guide.html', window.location.href).href);</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Style Guide — 20 Design Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Courier+Prime&family=Permanent+Marker&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700&display=swap" rel="stylesheet">
+
+
+
+
+
+    <style>
+        /* BASE STYLES */
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+
+        /* PREVIEW CONTAINER DEFAULT */
+        .preview-card {
+            transition: all 0.5s ease;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           1. FILM NOIR
+           ========================================= */
+        .theme-film-noir {
+            background: #111;
+            color: #eee;
+            border: 2px solid #555;
+            padding: 2rem;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.9);
+            font-family: 'Times New Roman', serif;
+            filter: contrast(120%) grayscale(100%);
+        }
+        .theme-film-noir h2 { text-transform: uppercase; letter-spacing: 4px; text-shadow: 2px 2px 4px #000; }
+        .theme-film-noir input { background: transparent; border: none; border-bottom: 2px solid #555; color: white; padding: 10px; width: 100%; outline: none; margin: 15px 0; }
+        .theme-film-noir button { background: #333; color: white; border: 1px solid #777; padding: 10px 20px; text-transform: uppercase; cursor: pointer; box-shadow: 5px 5px 0px #000; }
+
+        /* =========================================
+           2. ART DECO
+           ========================================= */
+        .theme-art-deco {
+            background: #1a1a1a;
+            color: #d4af37; /* Gold */
+            border: 4px solid #d4af37;
+            padding: 2rem;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            outline: 2px solid #1a1a1a;
+            outline-offset: -10px;
+        }
+        .theme-art-deco::before { content: ""; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border: 1px solid #d4af37; pointer-events: none; }
+        .theme-art-deco h2 { text-align: center; font-size: 1.8rem; border-bottom: 2px solid #d4af37; padding-bottom: 10px; }
+        .theme-art-deco input { background: #2a2a2a; border: 1px solid #d4af37; color: #d4af37; padding: 10px; width: 100%; margin: 15px 0; }
+        .theme-art-deco button { background: linear-gradient(45deg, #d4af37, #f3e5ab); color: #1a1a1a; border: none; padding: 10px 20px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase;}
+
+        /* =========================================
+           3. MEMPHIS
+           ========================================= */
+        .theme-memphis {
+            background: #ffffff;
+            color: #000;
+            border: 4px solid #000;
+            padding: 2rem;
+            box-shadow: 10px 10px 0px #ff0055, 20px 20px 0px #00e5ff;
+            border-radius: 0;
+            font-family: 'Helvetica Black', sans-serif;
+            font-weight: bold;
+            background-image: radial-gradient(#000 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+        .theme-memphis h2 { background: #ffff00; display: inline-block; padding: 5px 10px; border: 3px solid #000; transform: rotate(-3deg); }
+        .theme-memphis p { background: white; padding: 10px; border: 2px solid #000; margin-top: 15px;}
+        .theme-memphis input { border: 3px solid #000; padding: 10px; width: 100%; margin: 15px 0; background: #fff; }
+        .theme-memphis button { background: #00e5ff; color: #000; border: 4px solid #000; padding: 10px 20px; box-shadow: 5px 5px 0px #000; cursor: pointer; transition: transform 0.1s; font-weight: 900; }
+        .theme-memphis button:active { transform: translate(5px, 5px); box-shadow: 0px 0px 0px #000; }
+
+        /* =========================================
+           4. RETRO 70s
+           ========================================= */
+        .theme-retro-70s {
+            background: #d97925;
+            color: #3b2818;
+            padding: 2rem;
+            border-radius: 30px;
+            border: 10px solid #8c3f15;
+            font-family: 'Cooper Black', serif; /* Fallback to serif */
+            box-shadow: inset 0 0 0 10px #e6a756, 10px 10px 20px rgba(0,0,0,0.3);
+        }
+        .theme-retro-70s h2 { font-size: 2rem; margin-bottom: 10px; color: #f2e3c6; text-shadow: 2px 2px #8c3f15; }
+        .theme-retro-70s input { background: #f2e3c6; border: 3px solid #8c3f15; padding: 10px; width: 100%; margin: 15px 0; border-radius: 15px; color: #3b2818; font-weight: bold;}
+        .theme-retro-70s button { background: #718224; color: #f2e3c6; border: none; padding: 12px 25px; border-radius: 20px; cursor: pointer; font-size: 1.1rem; box-shadow: 0 5px 0 #4a5711; }
+
+        /* =========================================
+           5. JAPANDI
+           ========================================= */
+        .theme-japandi {
+            background: #f4f1eb;
+            color: #4a4a4a;
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .theme-japandi h2 { font-weight: 300; letter-spacing: 2px; color: #2c2c2c; margin-bottom: 20px; }
+        .theme-japandi input { background: transparent; border: none; border-bottom: 1px solid #d1ccc2; padding: 10px 0; width: 100%; margin: 20px 0; color: #4a4a4a; outline: none; transition: border-color 0.3s;}
+        .theme-japandi input:focus { border-bottom-color: #4a4a4a; }
+        .theme-japandi button { background: #8c8270; color: white; border: none; padding: 10px 30px; border-radius: 2px; cursor: pointer; letter-spacing: 1px; font-weight: 300; transition: background 0.3s;}
+        .theme-japandi button:hover { background: #6b6355; }
+
+        /* =========================================
+           6. RISOGRAPH
+           ========================================= */
+        .theme-risograph {
+            background: #fdf5e6;
+            color: #000;
+            padding: 2rem;
+            border: 2px solid #000;
+            position: relative;
+            isolation: isolate;
+            font-family: 'Courier Prime', monospace;
+        }
+        .theme-risograph::before {
+            content: ''; position: absolute; inset: -5px; background: rgba(255, 0, 100, 0.4); mix-blend-mode: multiply; pointer-events: none; z-index: -1;
+        }
+        .theme-risograph::after {
+            content: ''; position: absolute; inset: 5px -10px -10px 5px; background: rgba(0, 150, 255, 0.4); mix-blend-mode: multiply; pointer-events: none; z-index: -1;
+        }
+        .theme-risograph h2 { font-size: 2rem; color: #ff0055; mix-blend-mode: multiply; margin-bottom: 10px;}
+        .theme-risograph input { background: transparent; border: 2px dashed #000; padding: 10px; width: 100%; margin: 15px 0; }
+        .theme-risograph button { background: #ffeb00; color: #000; border: 2px solid #000; padding: 10px 20px; cursor: pointer; mix-blend-mode: hard-light; font-weight: bold;}
+
+        /* =========================================
+           7. BLUEPRINT
+           ========================================= */
+        .theme-blueprint {
+            background: #1b4b8a;
+            color: #fff;
+            padding: 2rem;
+            border: 2px solid #fff;
+            font-family: 'Space Mono', monospace;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .theme-blueprint h2 { border: 1px solid #fff; display: inline-block; padding: 5px 15px; margin-bottom: 15px; font-weight: normal; letter-spacing: 1px;}
+        .theme-blueprint p { font-size: 0.9rem; }
+        .theme-blueprint input { background: transparent; border: 1px dashed #fff; color: #fff; padding: 10px; width: 100%; margin: 15px 0; outline: none;}
+        .theme-blueprint input::placeholder { color: rgba(255,255,255,0.6); }
+        .theme-blueprint button { background: transparent; color: #fff; border: 2px solid #fff; padding: 10px 20px; cursor: pointer; text-transform: uppercase; }
+        .theme-blueprint button:hover { background: #fff; color: #1b4b8a; }
+
+        /* =========================================
+           8. NEWSPAPER
+           ========================================= */
+        .theme-newspaper {
+            background: #f4f0e6;
+            color: #111;
+            padding: 2rem;
+            border: 1px solid #ccc;
+            font-family: 'Times New Roman', serif;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .theme-newspaper h2 { font-size: 2.5rem; text-align: center; border-bottom: 4px double #111; border-top: 4px double #111; padding: 10px 0; margin-bottom: 15px; font-weight: 900;}
+        .theme-newspaper p { column-count: 2; column-gap: 20px; text-align: justify; font-size: 0.95rem; line-height: 1.4; margin-bottom: 15px;}
+        .theme-newspaper input { border: 1px solid #111; padding: 10px; width: 100%; margin-bottom: 15px; background: transparent;}
+        .theme-newspaper button { background: #111; color: #f4f0e6; border: none; padding: 10px 20px; width: 100%; cursor: pointer; font-family: 'Times New Roman', serif; font-size: 1.1rem;}
+
+        /* =========================================
+           9. HOLOGRAPHIC
+           ========================================= */
+        .theme-holographic {
+            background: linear-gradient(135deg, rgba(255,182,255,0.7) 0%, rgba(182,217,255,0.7) 50%, rgba(182,255,221,0.7) 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.8);
+            font-family: 'Inter', sans-serif;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .theme-holographic h2 { background: -webkit-linear-gradient(45deg, #fff, #e0e0e0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .theme-holographic input { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); padding: 10px; width: 100%; margin: 15px 0; border-radius: 10px; color: #fff;}
+        .theme-holographic button { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #333; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(255,154,158,0.4);}
+
+        /* =========================================
+           10. CINEMA MARQUEE
+           ========================================= */
+        .theme-cinema {
+            background: #0a0a0a;
+            color: #fff;
+            padding: 2rem;
+            border: 8px solid #d32f2f;
+            border-radius: 10px;
+            font-family: 'Oswald', sans-serif;
+            position: relative;
+            box-shadow: 0 0 20px #d32f2f, inset 0 0 15px #000;
+        }
+        .theme-cinema::before { content: ''; position: absolute; top: -14px; left: -14px; right: -14px; bottom: -14px; border: 4px dotted #ffeb3b; border-radius: 15px; pointer-events: none; }
+        .theme-cinema h2 { text-align: center; color: #ffeb3b; text-transform: uppercase; font-size: 2.2rem; text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b; letter-spacing: 2px; margin-bottom: 10px;}
+        .theme-cinema input { background: #222; border: 2px solid #555; color: #fff; padding: 10px; width: 100%; margin: 15px 0; font-family: inherit;}
+        .theme-cinema button { background: #d32f2f; color: #fff; border: 2px solid #ffeb3b; padding: 10px 20px; width: 100%; cursor: pointer; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; box-shadow: 0 0 10px #d32f2f;}
+
+        /* =========================================
+           11. LIQUID GLASS
+           ========================================= */
+        .theme-liquid-glass {
+            background: rgba(255, 255, 255, 0.1);
+            color: #000;
+            padding: 2.5rem;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.1), inset 5px 5px 20px rgba(255,255,255,0.5);
+            font-family: 'Inter', sans-serif;
+            background-color: #8ec5fc;
+            background-image: linear-gradient(62deg, #8ec5fc 0%, #e0c3fc 100%);
+        }
+        .theme-liquid-glass h2 { font-weight: 700; color: #333; margin-bottom: 15px;}
+        .theme-liquid-glass input { background: rgba(255,255,255,0.3); border: none; padding: 12px; width: 100%; margin: 15px 0; border-radius: 30px; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05); color: #333; outline:none;}
+        .theme-liquid-glass button { background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.8); color: #333; padding: 10px 25px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s;}
+        .theme-liquid-glass button:hover { background: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+        /* =========================================
+           12. MATERIAL YOU
+           ========================================= */
+        .theme-material-you {
+            background: #f0e6fa;
+            color: #1d192b;
+            padding: 2rem;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .theme-material-you h2 { font-weight: 500; font-size: 1.5rem; margin-bottom: 15px; color: #4a4458;}
+        .theme-material-you input { background: #eaddff; border: none; border-bottom: 2px solid #6750a4; padding: 16px; border-radius: 4px 4px 0 0; width: 100%; margin: 15px 0; color: #1d192b; outline:none;}
+        .theme-material-you button { background: #6750a4; color: #fff; border: none; padding: 12px 24px; border-radius: 100px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px;}
+
+        /* =========================================
+           13. TERMINAL
+           ========================================= */
+        .theme-terminal {
+            background: #000;
+            color: #00ff00;
+            padding: 2rem;
+            border: 2px solid #333;
+            font-family: 'Courier Prime', monospace;
+            box-shadow: 0 0 10px rgba(0,255,0,0.2);
+        }
+        .theme-terminal h2 { font-size: 1.2rem; border-bottom: 1px dashed #00ff00; padding-bottom: 10px; margin-bottom: 15px; }
+        .theme-terminal h2::before { content: "> "; }
+        .theme-terminal h2::after { content: "_"; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .theme-terminal input { background: transparent; border: none; border-bottom: 1px solid #00ff00; color: #00ff00; padding: 10px 0; width: 100%; margin: 15px 0; outline: none; font-family: inherit;}
+        .theme-terminal button { background: transparent; color: #00ff00; border: 1px solid #00ff00; padding: 8px 16px; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s;}
+        .theme-terminal button:hover { background: #00ff00; color: #000; }
+
+        /* =========================================
+           14. HAND DRAWN
+           ========================================= */
+        .theme-hand-drawn {
+            background: #fff;
+            color: #222;
+            padding: 2rem;
+            border: 3px solid #222;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            font-family: 'Permanent Marker', cursive;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+        }
+        .theme-hand-drawn h2 { font-size: 2rem; transform: rotate(-2deg); margin-bottom: 15px;}
+        .theme-hand-drawn p { font-family: 'Inter', sans-serif; font-weight: 500; }
+        .theme-hand-drawn input { background: transparent; border: 2px solid #222; border-radius: 15px 225px 15px 255px/255px 15px 225px 15px; padding: 10px; width: 100%; margin: 15px 0; font-family: 'Inter', sans-serif;}
+        .theme-hand-drawn button { background: #ffeb3b; color: #222; border: 3px solid #222; padding: 10px 20px; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; cursor: pointer; font-family: inherit; font-size: 1.2rem;}
+
+        /* =========================================
+           15. Y2K CHROME
+           ========================================= */
+        .theme-y2k {
+            background: linear-gradient(135deg, #e0e0e0, #ffffff, #999999);
+            color: #111;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #fff;
+            font-family: 'Syne', sans-serif;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 2px 10px #fff;
+            text-align: center;
+        }
+        .theme-y2k h2 { font-size: 2rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.8); margin-bottom: 15px; text-transform: lowercase;}
+        .theme-y2k input { background: #fff; border: inset 3px #ccc; padding: 10px; width: 100%; margin: 15px 0; border-radius: 8px; color: #333; font-family: 'Inter', sans-serif;}
+        .theme-y2k button { background: linear-gradient(to bottom, #fff, #aaa); color: #000; border: outset 3px #ddd; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; letter-spacing: 1px; width: 100%; text-transform: uppercase;}
+        .theme-y2k button:active { border: inset 3px #ddd; }
+
+        /* =========================================
+           16. BAUHAUS
+           ========================================= */
+        .theme-bauhaus {
+            background: #f4f4f4;
+            color: #111;
+            padding: 2rem;
+            border: 8px solid #111;
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .theme-bauhaus::after { content: ''; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: #d32f2f; border-radius: 50%; z-index: 0; }
+        .theme-bauhaus::before { content: ''; position: absolute; bottom: -10px; left: -10px; width: 150px; height: 40px; background: #1976d2; transform: rotate(-45deg); z-index: 0; }
+        .theme-bauhaus > * { position: relative; z-index: 1; }
+        .theme-bauhaus h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -1px; text-transform: lowercase;}
+        .theme-bauhaus input { background: #fff; border: 4px solid #111; padding: 10px; width: 100%; margin: 15px 0; outline: none; border-radius: 0;}
+        .theme-bauhaus button { background: #fbc02d; color: #111; border: 4px solid #111; padding: 10px 20px; font-weight: 900; cursor: pointer; font-size: 1.1rem; border-radius: 0;}
+
+        /* =========================================
+           17. PIXEL ART
+           ========================================= */
+        .theme-pixel {
+            background: #2b2b2b;
+            color: #fff;
+            padding: 2rem;
+            border: 4px solid #fff;
+            font-family: 'Press Start 2P', monospace;
+            box-shadow: 
+                8px 0 0 0 #000, 
+                0 8px 0 0 #000, 
+                -8px 0 0 0 #000, 
+                0 -8px 0 0 #000;
+            margin: 10px;
+        }
+        .theme-pixel h2 { font-size: 1rem; color: #ffcc00; margin-bottom: 20px; line-height: 1.5; text-shadow: 2px 2px #000;}
+        .theme-pixel p { font-size: 0.6rem; line-height: 1.8; margin-bottom: 20px; }
+        .theme-pixel input { background: #000; border: 2px solid #fff; color: #00ff00; padding: 10px; width: 100%; margin-bottom: 15px; font-family: inherit; font-size: 0.6rem;}
+        .theme-pixel button { background: #ff0044; color: #fff; border: 2px solid #fff; padding: 10px; cursor: pointer; font-family: inherit; font-size: 0.7rem; box-shadow: 4px 4px 0 #000;}
+        .theme-pixel button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+
+        /* =========================================
+           18. AURORA GRADIENT
+           ========================================= */
+        .theme-aurora {
+            background: #fff;
+            color: #333;
+            padding: 2rem;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            background-size: 200% 200%;
+            animation: auroraAnim 5s ease infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        @keyframes auroraAnim { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .theme-aurora .inner-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 15px; }
+        .theme-aurora h2 { font-weight: 800; font-size: 1.8rem; background: -webkit-linear-gradient(#4facfe, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .theme-aurora input { background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.1); padding: 12px; width: 100%; margin: 15px 0; border-radius: 8px; outline: none; }
+        .theme-aurora button { background: #333; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: background 0.3s;}
+
+        /* =========================================
+           19. VAPORWAVE
+           ========================================= */
+        .theme-vaporwave {
+            background: #000080;
+            color: #00ffff;
+            padding: 2rem;
+            border: 2px outset #dfdfdf;
+            font-family: 'Times New Roman', serif;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+            background-image: linear-gradient(transparent 50%, rgba(255,0,255,0.2) 50%);
+            background-size: 100% 4px;
+        }
+        .theme-vaporwave h2 { font-size: 2rem; color: #ff00ff; text-shadow: 2px 2px 0px #00ffff; margin-bottom: 15px; letter-spacing: 3px;}
+        .theme-vaporwave input { background: #dfdfdf; border: 2px inset #fff; color: #000; padding: 8px; width: 100%; margin: 15px 0; font-family: 'Courier Prime', monospace;}
+        .theme-vaporwave button { background: #c0c0c0; color: #000; border: 2px outset #fff; padding: 8px 20px; cursor: pointer; font-family: inherit; font-weight: bold; box-shadow: 2px 2px 0px #000;}
+        .theme-vaporwave button:active { border-style: inset; }
+
+        /* =========================================
+           20. MANGA
+           ========================================= */
+        .theme-manga {
+            background: #fff;
+            color: #000;
+            padding: 2rem;
+            border: 5px solid #000;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            background-image: radial-gradient(#000 10%, transparent 11%), radial-gradient(#000 10%, transparent 11%);
+            background-size: 10px 10px;
+            background-position: 0 0, 5px 5px;
+        }
+        .theme-manga .inner-card { background: #fff; padding: 1.5rem; border: 3px solid #000; position: relative; z-index: 1;}
+        .theme-manga h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; font-style: italic; -webkit-text-stroke: 1px #fff;}
+        .theme-manga p { font-weight: bold; border-left: 4px solid #000; padding-left: 10px; }
+        .theme-manga input { background: transparent; border: 2px solid #000; padding: 10px; width: 100%; margin: 15px 0; font-weight: bold;}
+        .theme-manga button { background: #000; color: #fff; border: none; padding: 12px 20px; cursor: pointer; font-weight: 900; font-size: 1.2rem; font-style: italic; text-transform: uppercase; clip-path: polygon(0 0, 100% 10%, 90% 100%, 10% 90%); transition: all 0.2s;}
+        .theme-manga button:hover { transform: scale(1.05); }
+
+        /* =========================================
+           LOADING ANIMATIONS ? reusable CSS-only components
+           ========================================= */
+        .loading-lab { --loader-ink: #17212b; --loader-accent: #e65f3e; --loader-muted: #d8d5cd; color: var(--loader-ink); }
+        .loading-lab * { box-sizing: border-box; }
+        .loading-lab-header { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; border-bottom:1px solid #d7d4cc; padding-bottom:1rem; }
+        .loading-lab-header h2 { margin:0; font:700 clamp(1.5rem,3vw,2.25rem)/1 'Space Mono',monospace; letter-spacing:-.08em; }
+        .loading-lab-header p { margin:.55rem 0 0; color:#68716f; font: .78rem/1.5 'Space Mono',monospace; }
+        .loading-index { color:#e65f3e; font:700 .72rem 'Space Mono',monospace; letter-spacing:.12em; white-space:nowrap; }
+        .loading-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+        .loading-card { min-height:150px; padding:18px; background:#fff; border:1px solid #e2dfd7; display:flex; flex-direction:column; justify-content:space-between; }
+        .loading-card:nth-child(4n + 2) { background:#f2f0e9; }
+        .loading-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+        .loading-card h3 { margin:0; font:700 .75rem 'Space Mono',monospace; text-transform:uppercase; letter-spacing:.03em; }
+        .loading-card code { color:#a29d91; font: .65rem 'Space Mono',monospace; }
+        .loading-stage { height:76px; display:flex; align-items:center; justify-content:center; color:var(--loader-accent); }
+        .loading-stage [aria-hidden="true"] { display:block; }
+        .loader-ball { width:20px;height:20px;border-radius:50%;background:currentColor;animation:load-bounce .8s cubic-bezier(.36,0,.66,-.56) infinite alternate;box-shadow:0 34px 0 -8px #d8d5cd; }
+        @keyframes load-bounce { to { transform:translateY(-32px); } }
+        .loader-arc { width:38px;height:38px;border:4px solid #dedbd4;border-top-color:currentColor;border-right-color:currentColor;border-radius:50%;animation:load-spin .8s linear infinite; }
+        @keyframes load-spin { to { transform:rotate(360deg); } }
+        .loader-dots { display:flex;gap:8px;align-items:center; }
+        .loader-dots i { width:10px;height:10px;border-radius:50%;background:currentColor;animation:load-dot .72s ease-in-out infinite; }
+        .loader-dots i:nth-child(2){animation-delay:.12s}.loader-dots i:nth-child(3){animation-delay:.24s}
+        @keyframes load-dot { 0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-12px);opacity:1} }
+        .loader-rings { width:44px;height:44px;position:relative; }
+        .loader-rings i { position:absolute;inset:0;border:2px solid currentColor;border-radius:50%;animation:load-ring 1.5s ease-out infinite; }
+        .loader-rings i:nth-child(2){animation-delay:.75s}
+        @keyframes load-ring { 0%{transform:scale(.2);opacity:1}100%{transform:scale(1);opacity:0} }
+        .loader-bar { width:150px;height:5px;background:#dedbd4;overflow:hidden;position:relative; }
+        .loader-bar::after { content:"";position:absolute;inset:0 auto 0 0;width:45%;background:currentColor;animation:load-bar 1.4s ease-in-out infinite; }
+        @keyframes load-bar { 0%{transform:translateX(-110%)}50%{transform:translateX(130%)}100%{transform:translateX(340%)} }
+        .loader-skeleton { width:150px;display:grid;grid-template-columns:30px 1fr;gap:8px; }
+        .loader-skeleton i { display:block;height:9px;background:linear-gradient(100deg,#dcdad4 25%,#fff 45%,#dcdad4 65%);background-size:220% 100%;animation:load-shimmer 1.25s linear infinite; }
+        .loader-skeleton i:first-child{grid-row:span 2;width:30px;height:30px;border-radius:50%}.loader-skeleton i:last-child{width:65%}
+        @keyframes load-shimmer { to { background-position:-220% 0; } }
+        .loader-orbit { width:48px;height:48px;border:1px solid #dfdcd5;border-radius:50%;position:relative;animation:load-spin 1.6s linear infinite; }
+        .loader-orbit::before,.loader-orbit::after { content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:currentColor; }
+        .loader-orbit::before{top:3px;left:6px}.loader-orbit::after{right:0;bottom:9px;width:6px;height:6px;opacity:.55}
+        .loader-eq { height:38px;display:flex;align-items:center;gap:4px; }
+        .loader-eq i { width:5px;height:12px;background:currentColor;animation:load-eq .75s ease-in-out infinite alternate; }
+        .loader-eq i:nth-child(2){animation-delay:.15s}.loader-eq i:nth-child(3){animation-delay:.3s}.loader-eq i:nth-child(4){animation-delay:.45s}.loader-eq i:nth-child(5){animation-delay:.6s}
+        @keyframes load-eq { to { transform:scaleY(2.8); } }
+        .loader-morph { width:34px;height:34px;background:currentColor;animation:load-morph 1.6s ease-in-out infinite; }
+        @keyframes load-morph { 0%,100%{border-radius:3px;transform:rotate(0) scale(.8)}50%{border-radius:50%;transform:rotate(180deg) scale(1.15)} }
+        .loader-liquid { width:32px;height:42px;border:2px solid currentColor;border-radius:4px 4px 10px 10px;position:relative;overflow:hidden; }
+        .loader-liquid::before { content:"";position:absolute;left:-20%;bottom:-12px;width:140%;height:28px;background:currentColor;border-radius:45% 55% 0 0;animation:load-fill 1.4s ease-in-out infinite alternate; }
+        @keyframes load-fill { to { height:48px;transform:rotate(-8deg); } }
+        .loader-grid { display:grid;grid-template-columns:repeat(3,8px);gap:7px; }
+        .loader-grid i { width:8px;height:8px;border-radius:50%;background:currentColor;animation:load-wave 1s ease-in-out infinite; }
+        .loader-grid i:nth-child(3n + 2){animation-delay:.12s}.loader-grid i:nth-child(3n){animation-delay:.24s}
+        @keyframes load-wave { 50%{transform:scale(.45);opacity:.35} }
+        .loader-infinity { width:54px;height:30px;position:relative; }
+        .loader-infinity::before { content:"\221E";position:absolute;inset:-21px 0 0;text-align:center;font:54px/1 'Arial',sans-serif;color:#dedbd4; }
+        .loader-infinity i { position:absolute;width:9px;height:9px;top:10px;left:4px;border-radius:50%;background:currentColor;animation:load-trail 1.5s ease-in-out infinite; }
+        @keyframes load-trail { 0%{left:4px;transform:scale(.7)}25%{left:21px;top:1px}50%{left:40px;top:10px;transform:scale(1)}75%{left:21px;top:20px}100%{left:4px;transform:scale(.7)} }
+        .loader-flip { width:30px;height:30px;background:currentColor;animation:load-flip 1.2s ease-in-out infinite; }
+        @keyframes load-flip { 0%,100%{transform:perspective(80px) rotateX(0) rotateY(0)}50%{transform:perspective(80px) rotateX(180deg) rotateY(0)} }
+        .loader-dna { width:42px;height:48px;position:relative; }
+        .loader-dna i { position:absolute;left:0;right:0;top:var(--y);height:2px;background:#d8d5cd;transform:rotate(var(--tilt)); }
+        .loader-dna i::before,.loader-dna i::after { content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:currentColor;animation:load-dna 1.2s ease-in-out infinite alternate; }
+        .loader-dna i::after { right:0;animation-delay:-1.2s; }
+        .loader-dna i:nth-child(2)::before,.loader-dna i:nth-child(2)::after{animation-delay:-.9s}.loader-dna i:nth-child(3)::before,.loader-dna i:nth-child(3)::after{animation-delay:-.6s}.loader-dna i:nth-child(4)::before,.loader-dna i:nth-child(4)::after{animation-delay:-.3s}
+        @keyframes load-dna { to { transform:translateY(4px) scale(.7);opacity:.5; } }
+        .loader-type { color:currentColor;font:700 1.2rem 'Space Mono',monospace;letter-spacing:.18em; }
+        .loader-type::after { content:"";animation:load-type 1.2s steps(4,end) infinite; }
+        @keyframes load-type { 0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."} }
+        .loader-radar { width:44px;height:44px;border:1px solid #dedbd4;border-radius:50%;position:relative;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 9px,#dedbd4 10px 10.5px); }
+        .loader-radar::before { content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,currentColor 100%);animation:load-spin 1.5s linear infinite; }
+        .loader-radar::after { content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%); }
+        .loader-circle-progress { width:42px;height:42px; }
+        .loader-circle-progress circle { fill:none;stroke:#dedbd4;stroke-width:4; }
+        .loader-circle-progress .progress { stroke:currentColor;stroke-linecap:round;stroke-dasharray:94;stroke-dashoffset:72;transform:rotate(-90deg);transform-origin:50% 50%;animation:load-circle 1.3s ease-in-out infinite; }
+        @keyframes load-circle { 0%{stroke-dashoffset:94;transform:rotate(-90deg)}50%{stroke-dashoffset:18;transform:rotate(150deg)}100%{stroke-dashoffset:94;transform:rotate(270deg)} }
+        .loader-pendulum { width:62px;height:46px;position:relative;border-top:1px solid #d8d5cd; }
+        .loader-pendulum i { position:absolute;left:50%;top:0;width:1px;height:32px;background:currentColor;transform-origin:top;animation:load-swing .9s ease-in-out infinite alternate; }
+        .loader-pendulum i::after { content:"";position:absolute;bottom:-5px;left:-5px;width:11px;height:11px;border-radius:50%;background:currentColor; }
+        @keyframes load-swing { from{transform:rotate(-38deg)}to{transform:rotate(38deg)} }
+        .loader-breathe { width:34px;height:34px;border:3px solid currentColor;border-radius:7px;animation:load-breathe 1.4s ease-in-out infinite; }
+        @keyframes load-breathe { 50%{transform:scale(.58) rotate(45deg);border-radius:50%;opacity:.5} }
+        .loader-spiral { width:42px;height:42px;position:relative;animation:load-spin 2s linear infinite; }
+        .loader-spiral i { position:absolute;width:7px;height:7px;border-radius:50%;background:currentColor;left:calc(50% - 3.5px);top:var(--top);opacity:var(--opacity);transform:translateX(var(--shift)) scale(var(--scale)); }
+        @media (prefers-reduced-motion:reduce) { .loading-lab *, .loading-lab *::before, .loading-lab *::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important; } }
+
+    </style>
 </head>
-<body>
-  <p>Membuka <a href="ui_style_guide.html">UI Style Guide</a>…</p>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-100">
+
+
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200 h-1/3 md:h-full overflow-y-auto shadow-sm flex flex-col">
+        <div class="p-4 border-b border-slate-200 sticky top-0 bg-white z-10">
+            <h1 class="font-bold text-lg text-slate-800">UI Style Guide</h1>
+            <p class="text-xs text-slate-500">20 Design Systems</p>
+        </div>
+        <nav id="nav-menu" class="flex-1 p-2 flex flex-col gap-1">
+
+        </nav>
+    </aside>
+
+
+    <main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12 overflow-y-auto bg-[none]">
+
+        <div class="max-w-2xl w-full text-center mb-8">
+            <h2 id="style-title" class="text-3xl font-bold text-slate-800 mb-2 transition-all">Memuat...</h2>
+            <p id="style-desc" class="text-slate-600 text-sm h-12">Silakan pilih gaya dari menu untuk melihat preview komponen.</p>
+        </div>
+
+
+        <div id="preview-container" class="preview-card theme-film-noir">
+
+            <div id="inner-wrapper" class="w-full h-full">
+                <h2 id="comp-title">Hello World</h2>
+                <p id="comp-desc">This is a description text describing the layout and typography of this component.</p>
+                <input type="text" placeholder="Type something...">
+                <button>Action</button>
+            </div>
+        </div>
+
+
+        <section class="loading-lab w-full max-w-5xl mt-16" aria-labelledby="loading-title">
+            <div class="loading-lab-header">
+                <div>
+                    <h2 id="loading-title">Loading, in motion.</h2>
+                    <p>20 CSS-only patterns — live previews — ready to reuse</p>
+                </div>
+                <span class="loading-index">MOTION STUDIES / 020</span>
+            </div>
+            <div class="loading-grid">
+                <article class="loading-card"><div class="loading-card-top"><h3>01 / Bouncing Ball</h3><code>BOUNCE</code></div><div class="loading-stage"><span class="loader-ball" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>02 / Spinner Arc</h3><code>ROTATE</code></div><div class="loading-stage"><span class="loader-arc" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>03 / Bouncing Dots</h3><code>STAGGER</code></div><div class="loading-stage"><span class="loader-dots" role="img" aria-label="Loading"><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>04 / Pulse Rings</h3><code>RIPPLE</code></div><div class="loading-stage"><span class="loader-rings" role="img" aria-label="Loading"><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>05 / Indeterminate Bar</h3><code>PROGRESS</code></div><div class="loading-stage"><span class="loader-bar" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>06 / Skeleton Shimmer</h3><code>SHIMMER</code></div><div class="loading-stage"><span class="loader-skeleton" role="img" aria-label="Loading"><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>07 / Orbit</h3><code>ORBIT</code></div><div class="loading-stage"><span class="loader-orbit" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>08 / Equalizer</h3><code>AMPLITUDE</code></div><div class="loading-stage"><span class="loader-eq" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>09 / Square Morph</h3><code>MORPH</code></div><div class="loading-stage"><span class="loader-morph" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>10 / Liquid Fill</h3><code>FILL</code></div><div class="loading-stage"><span class="loader-liquid" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>11 / Dot Grid Wave</h3><code>WAVE</code></div><div class="loading-stage"><span class="loader-grid" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>12 / Infinity Trail</h3><code>INFINITY</code></div><div class="loading-stage"><span class="loader-infinity" role="img" aria-label="Loading"><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>13 / Flipping Square</h3><code>FLIP 3D</code></div><div class="loading-stage"><span class="loader-flip" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>14 / DNA Helix</h3><code>HELIX</code></div><div class="loading-stage"><span class="loader-dna" role="img" aria-label="Loading"><i style="--y:5px;--tilt:25deg"></i><i style="--y:16px;--tilt:-25deg"></i><i style="--y:27px;--tilt:25deg"></i><i style="--y:38px;--tilt:-25deg"></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>15 / Typewriter Dots</h3><code>TYPING</code></div><div class="loading-stage"><span class="loader-type" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>16 / Radar Sweep</h3><code>SWEEP</code></div><div class="loading-stage"><span class="loader-radar" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>17 / Circular Progress</h3><code>STROKE</code></div><div class="loading-stage"><svg class="loader-circle-progress" viewBox="0 0 36 36" role="img" aria-label="Loading"><circle cx="18" cy="18" r="15"></circle><circle class="progress" cx="18" cy="18" r="15"></circle></svg></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>18 / Pendulum</h3><code>SWING</code></div><div class="loading-stage"><span class="loader-pendulum" role="img" aria-label="Loading"><i></i></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>19 / Breathing Square</h3><code>BREATHE</code></div><div class="loading-stage"><span class="loader-breathe" role="img" aria-label="Loading"></span></div></article>
+                <article class="loading-card"><div class="loading-card-top"><h3>20 / Spiral Galaxy</h3><code>SPIRAL</code></div><div class="loading-stage"><span class="loader-spiral" role="img" aria-label="Loading"><i style="--top:2px;--shift:0px;--scale:.55;--opacity:.45"></i><i style="--top:7px;--shift:7px;--scale:.65;--opacity:.55"></i><i style="--top:15px;--shift:12px;--scale:.75;--opacity:.65"></i><i style="--top:24px;--shift:11px;--scale:.85;--opacity:.75"></i><i style="--top:32px;--shift:4px;--scale:.95;--opacity:.9"></i><i style="--top:32px;--shift:-5px;--scale:1;--opacity:1"></i><i style="--top:24px;--shift:-12px;--scale:.85;--opacity:.8"></i><i style="--top:15px;--shift:-11px;--scale:.7;--opacity:.6"></i></span></div></article>
+            </div>
+        </section>
+
+    </main>
+
+
 </body>
 </html>

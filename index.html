@@ -484,6 +484,11 @@
         @media (prefers-reduced-motion:reduce) { .loading-lab *, .loading-lab *::before, .loading-lab *::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important; } }
 
     </style>
+<link rel="stylesheet" href="assets/css/ui-demos.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+<script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 <body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-100">
 
@@ -550,7 +555,58 @@
             </div>
         </section>
 
-    </main>
+    <section id="patterns" class="section"><div class="section-head"><h2>Mobile patterns</h2><p>8 INTERACTIVE STUDIES</p></div><p class="intro">Familiar gestures, made tangible. Try the controls; the demos respond to touch, mouse, and keyboard.</p><div class="grid">
+<article class="card"><div class="card-top"><h3>Tab bar</h3><code>01 / NAV</code></div><div class="demo"><div class="tabs"><button class="active">Overview</button><button>Activity</button><button>Saved</button></div></div></article>
+<article class="card"><div class="card-top"><h3>Bottom sheet</h3><code>02 / MODAL</code></div><div class="demo"><div class="sheet" id="sheet"><div class="handle"></div><h4>Quick settings</h4><p>Peek, then expand into a focused task.</p><button class="btn" id="sheetBtn">Open sheet</button></div></div></article>
+<article class="card"><div class="card-top"><h3>Swipe action</h3><code>03 / GESTURE</code></div><div class="demo"><div class="swipe-row" id="swipeRow"><div><strong style="font-size:11px">Field report Â· 08:42</strong><br><small>Swipe left to archive</small></div><span>â†</span></div></div></article>
+<article class="card"><div class="card-top"><h3>Pull to refresh</h3><code>04 / SCROLL</code></div><div class="demo"><div class="refresh-box" id="refreshBox"><b class="mono" id="refreshLabel">â†“ Pull down</b><p>Latest field notes Â· 2 min ago</p><p>Design systems update</p><p>Motion reference saved</p></div></div></article>
+<article class="card"><div class="card-top"><h3>Carousel</h3><code>05 / SNAP</code></div><div class="demo"><div class="carousel"><div class="carousel-track"><div class="slide">01 / Observe</div><div class="slide">02 / Explore</div><div class="slide">03 / Refine</div></div><div class="dots"><button class="active"></button><button></button><button></button></div></div></div></article>
+<article class="card"><div class="card-top"><h3>Toast</h3><code>06 / FEEDBACK</code></div><div class="demo"><button class="btn" data-toast="Your changes are saved.">Show toast</button></div></article>
+<article class="card"><div class="card-top"><h3>Stepper</h3><code>07 / INPUT</code></div><div class="demo"><div class="stepper"><button data-step="-1">âˆ’</button><strong id="stepValue">01</strong><button data-step="1">+</button></div></div></article>
+<article class="card"><div class="card-top"><h3>Speed dial</h3><code>08 / ACTION</code></div><div class="demo"><div class="speed-wrap" id="speed"><div class="speed-menu"><button class="btn outline">New note</button><button class="btn outline">Upload</button></div><button class="fab" aria-label="Open quick actions">+</button></div></div></article>
+</div></section>
+<section id="pagination" class="section"><div class="section-head"><h2>Pagination studies</h2><p>8 WAYS THROUGH</p></div><p class="intro">Same destination, different rhythm. Every sample below is a small visual system, not just a number row.</p><div class="grid">
+<div class="card"><div class="card-top"><h3>Classic</h3><code>01</code></div><div class="demo"><div class="pagination"><button>â€¹</button><button>1</button><button class="active">2</button><button>3</button><button>â€º</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Pills</h3><code>02</code></div><div class="demo"><div class="pagination pills"><button>01</button><button class="active">02</button><button>03</button><button>04</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Dots</h3><code>03</code></div><div class="demo"><div class="pagination dots"><button></button><button class="active"></button><button></button><button></button><button></button></div></div></div>
+<div class="card"><div class="card-top"><h3>Bordered</h3><code>04</code></div><div class="demo"><div class="pagination bordered"><button>â€¹</button><button>1</button><button class="active">2</button><button>3</button><button>â€º</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Track</h3><code>05</code></div><div class="demo"><div class="pagination track"><button>1</button><button class="active">2</button><button>3</button><button>4</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Segmented</h3><code>06</code></div><div class="demo"><div class="pagination segmented"><button>01</button><button class="active">02</button><button>03</button><button>04</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Progress</h3><code>07</code></div><div class="demo" style="flex-direction:column"><div class="progress-pager"><span></span></div><small class="tiny mono">CHAPTER 03 OF 05</small></div></div>
+<div class="card"><div class="card-top"><h3>Steps</h3><code>08</code></div><div class="demo"><div class="step-pager"><b>âœ“</b><span>Details</span><b>2</b><span>Review</span><b style="background:#e6e7df">3</b></div></div></div>
+</div></section>
+<section id="tabs" class="section"><div class="section-head"><h2>Tab language</h2><p>4 MOTION SIGNATURES</p></div><div class="grid">
+<div class="card"><div class="card-top"><h3>Liquid pill</h3><code>01 / SLIDE</code></div><div class="demo"><div class="tabs liquid"><i class="liquid-pill"></i><button class="active">Notes</button><button>Maps</button><button>Tools</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Underline glow</h3><code>02 / GLOW</code></div><div class="demo"><div class="tabs under"><button>Notes</button><button class="active">Maps</button><button>Tools</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Bubble pop</h3><code>03 / POP</code></div><div class="demo"><div class="tabs bubble"><button class="active">Notes</button><button>Maps</button><button>Tools</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Morph label</h3><code>04 / SHIFT</code></div><div class="demo"><div class="tabs morph"><button class="active">Today</button><button>Week</button><button>Month</button></div></div></div>
+</div></section>
+<section id="effects" class="section"><div class="section-head"><h2>Mobile effects</h2><p>7 MOTION PATTERNS</p></div><div class="grid">
+<div class="card"><div class="card-top"><h3>Bottom navigation</h3><code>01</code></div><div class="demo"><div class="bottom-nav"><button class="active"><span>âŒ‚</span>Home</button><button><span>âŒ•</span>Explore</button><button><span>â™¡</span>Saved</button><button><span>â—‰</span>Profile</button></div></div></div>
+<div class="card"><div class="card-top"><h3>Scroll snap</h3><code>02 / HORIZONTAL</code></div><div class="demo"><div class="snap"><div>01 â€” Start</div><div>02 â€” Gather</div><div>03 â€” Make</div></div></div></div>
+<div class="card"><div class="card-top"><h3>Swipe to dismiss</h3><code>03 / DRAG</code></div><div class="demo"><div class="swipe-row" id="dismissRow"><div><strong style="font-size:11px">Dismiss this card</strong><br><small>Swipe either direction</small></div><span>â†”</span></div></div></div>
+<div class="card"><div class="card-top"><h3>Sticky header</h3><code>04 / SCROLL</code></div><div class="demo"><div class="sticky-demo"><header>FIELD NOTES / PINNED</header><p>Scroll this little panel to see the header stay in place.</p><p>Small details reward repeated use.</p><p>Keep controls close to the thumb.</p></div></div></div>
+<div class="card wide"><div class="card-top"><h3>Floating action button</h3><code>05 / QUICK CREATE</code></div><div class="demo"><button class="fab" data-toast="New note created">+</button><span class="tiny">Tap to create a note</span></div></div>
+</div></section>
+<section id="tiny" class="section"><div class="section-head"><h2>Tiny taps</h2><p>16 MICRO-INTERACTIONS</p></div><p class="intro">Small confirmations make interfaces legible. Each study has a little response built in; no backend required.</p><div class="grid">
+<article class="card"><div class="card-top"><h3>Drop a file</h3><code>01 / FILE</code></div><div class="demo"><div class="drop" id="drop"><input type="file" id="fileInput"><p class="tiny" id="fileLabel">Drag a file here or</p><label for="fileInput">choose a file</label></div></div></article>
+<article class="card"><div class="card-top"><h3>Hold to confirm</h3><code>02 / PRESS</code></div><div class="demo"><button class="btn hold" id="holdBtn"><i class="hold-fill"></i><span>Hold to confirm</span></button></div></article>
+<article class="card"><div class="card-top"><h3>Slide to unlock</h3><code>03 / SLIDE</code></div><div class="demo"><div class="unlock" id="unlock"><span>Slide to continue</span><div class="unlock-knob">â€º</div></div></div></article>
+<article class="card"><div class="card-top"><h3>Compare</h3><code>04 / REVEAL</code></div><div class="demo"><div class="compare"><div class="compare-after" id="compareAfter"></div><input type="range" min="5" max="95" value="50" aria-label="Compare before and after"></div></div></article>
+<article class="card"><div class="card-top"><h3>Flip card</h3><code>05 / FLIP</code></div><div class="demo"><div class="flip" tabindex="0"><div class="flip-inner"><div class="flip-face">TAP / FLIP</div><div class="flip-face back">A little surprise.</div></div></div></div></article>
+<article class="card"><div class="card-top"><h3>Join to WiFi</h3><code>06 / REVEAL</code></div><div class="demo"><div class="wifi"><span>âŒ</span><input id="wifiPass" value="fieldnotes24" type="password" aria-label="WiFi password"><button class="btn outline" id="wifiToggle">Show</button></div></div></article>
+<article class="card"><div class="card-top"><h3>Done</h3><code>07 / CELEBRATE</code></div><div class="demo"><button class="checkmark" id="doneBtn" aria-label="Mark done">âœ“</button><div id="lottie-done" aria-hidden="true"></div></div></article>
+<article class="card"><div class="card-top"><h3>Count up</h3><code>08 / NUMBER</code></div><div class="demo"><button class="count" id="countBtn" data-value="128">000</button></div></article>
+<article class="card"><div class="card-top"><h3>Accordion</h3><code>09 / EXPAND</code></div><div class="demo"><div class="accordion"><details><summary>Why tiny feedback?</summary><p>It acknowledges an action and helps people understand what changed.</p></details><details><summary>What makes motion useful?</summary><p>Motion should explain relationships, not decorate every pause.</p></details></div></div></article>
+<article class="card"><div class="card-top"><h3>Undo</h3><code>10 / RECOVER</code></div><div class="demo"><div class="undo-bar"><span id="undoText">Note archived</span><button id="undoBtn">UNDO</button></div></div></article>
+<article class="card"><div class="card-top"><h3>Typing</h3><code>11 / TYPE</code></div><div class="demo"><span class="typing" id="typing"></span></div></article>
+<article class="card"><div class="card-top"><h3>Drag to sort</h3><code>12 / REORDER</code></div><div class="demo"><div class="sort-list"><div class="sort-item" draggable="true">â ¿ &nbsp; Collect references</div><div class="sort-item" draggable="true">â ¿ &nbsp; Sketch the flow</div><div class="sort-item" draggable="true">â ¿ &nbsp; Share a prototype</div></div></div></article>
+<article class="card"><div class="card-top"><h3>Toast</h3><code>13 / NOTICE</code></div><div class="demo"><button class="btn outline" data-toast="A quiet little confirmation.">Tap for toast</button></div></article>
+<article class="card"><div class="card-top"><h3>Add a tag</h3><code>14 / INPUT</code></div><div class="demo"><div class="tag-input" id="tagInput"><input placeholder="Type tag, press Enter"></div></div></article>
+<article class="card"><div class="card-top"><h3>Zoom</h3><code>15 / FOCUS</code></div><div class="demo"><img class="zoom-img" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=500&q=80" alt="Soft morning light across a meadow"></div></article>
+<article class="card"><div class="card-top"><h3>Face scan</h3><code>16 / SCAN</code></div><div class="demo"><div class="scan" aria-label="Decorative face scan animation">â—‰</div><span class="tiny mono">SCANNINGâ€¦</span></div></article>
+</div></section>
+</main>
 
     <script>
         // Data 20 Styles UI
@@ -626,5 +682,5 @@
         selectStyle(0, navMenu.firstChild);
 
     </script>
-</body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="assets/js/ui-demos.js"></script></body>
 </html>

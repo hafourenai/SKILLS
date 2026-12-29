@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],toast=$('#toast');let toastTimer;function notify(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
 $$('[data-toast]').forEach(b=>b.addEventListener('click',()=>notify(b.dataset.toast)));
-if(window.VANTA?.FOG&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{window.vantaFog=VANTA.FOG({el:'.loading-lab',mouseControls:true,touchControls:true,gyroControls:false,highlightColor:0xd9f16b,midtoneColor:0x385e50,lowlightColor:0x12221d,baseColor:0x172b25,speed:1.1})}catch(error){console.info('Vanta fallback active',error)}}
+if(window.VANTA?.FOG&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{window.vantaFog=VANTA.FOG({el:'#motion-banner',mouseControls:true,touchControls:true,gyroControls:false,minHeight:210,minWidth:240,highlightColor:0xd9f16b,midtoneColor:0x385e50,lowlightColor:0x12221d,baseColor:0x172b25,blurFactor:.35,speed:1.5,zoom:1.1})}catch(error){console.info('Vanta fallback active',error)}}
 if(window.RoughNotation){try{RoughNotation.annotate($('#loading-title'),{type:'underline',color:'#ef6a43',strokeWidth:2,animationDuration:700}).show()}catch(error){}}
 $$('.tabs:not(.liquid)').forEach(group=>group.addEventListener('click',event=>{if(event.target.tagName==='BUTTON')group.querySelectorAll('button').forEach(button=>button.classList.toggle('active',button===event.target))}));
 $$('.pagination').forEach(group=>group.addEventListener('click',event=>{if(event.target.tagName==='BUTTON')group.querySelectorAll('button').forEach(button=>button.classList.toggle('active',button===event.target))}));

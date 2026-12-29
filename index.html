@@ -404,7 +404,7 @@
            ========================================= */
         .loading-lab { --loader-ink: #17212b; --loader-accent: #e65f3e; --loader-muted: #d8d5cd; color: var(--loader-ink); }
         .loading-lab * { box-sizing: border-box; }
-        .loading-lab-header { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; border-bottom:1px solid #d7d4cc; padding-bottom:1rem; }
+        .loading-lab-header { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; border-bottom:0; padding-bottom:1rem; }
         .loading-lab-header h2 { margin:0; font:700 clamp(1.5rem,3vw,2.25rem)/1 'Space Mono',monospace; letter-spacing:-.08em; }
         .loading-lab-header p { margin:.55rem 0 0; color:#68716f; font: .78rem/1.5 'Space Mono',monospace; }
         .loading-index { color:#e65f3e; font:700 .72rem 'Space Mono',monospace; letter-spacing:.12em; white-space:nowrap; }
@@ -490,10 +490,10 @@
 <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
-<body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-100">
+<body class="min-h-screen flex flex-col md:flex-row bg-slate-100">
 
 
-    <aside class="w-full md:w-64 bg-white border-r border-slate-200 h-1/3 md:h-full overflow-y-auto shadow-sm flex flex-col">
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200 h-1/3 md:h-screen md:sticky md:top-0 overflow-y-auto shadow-sm flex flex-col">
         <div class="p-4 border-b border-slate-200 sticky top-0 bg-white z-10">
             <h1 class="font-bold text-lg text-slate-800">UI Style Guide</h1>
             <p class="text-xs text-slate-500">20 Design Systems</p>
@@ -504,7 +504,7 @@
     </aside>
 
 
-    <main class="flex-1 flex flex-col items-center p-6 md:p-12 overflow-y-auto bg-[none]">
+    <main class="flex-1 flex flex-col items-center p-6 md:p-12 bg-[none]">
 
         <div class="max-w-2xl w-full text-center mb-8 mt-8">
             <h2 id="style-title" class="text-3xl font-bold text-slate-800 mb-2 transition-all">Memuat...</h2>

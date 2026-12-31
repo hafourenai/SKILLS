@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Motion Studies — UI Animation Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f3ee;
+      --ink: #20251f;
+      --muted: #70756e;
+      --line: #dcded5;
+      --accent: #e35e3f;
+      --green: #9bbd9f;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 52px 0 72px; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow, .tag, .number { font: 700 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { color: var(--accent); margin: 0 0 12px; }
+    h1 { font-size: clamp(40px, 7vw, 76px); line-height: .92; letter-spacing: -.075em; margin: 0; max-width: 700px; }
+    .intro { max-width: 280px; color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 24px; }
+    .card { min-height: 270px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf7; padding: 20px; display: flex; flex-direction: column; }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .card h2 { font-size: 16px; margin: 0; letter-spacing: -.03em; }
+    .number { color: #979b93; }
+    .stage { flex: 1; min-height: 180px; display: grid; place-items: center; position: relative; overflow: hidden; margin-top: 12px; }
+    .tag { position: absolute; left: 0; bottom: 0; color: #9a9d96; font-size: 9px; }
+    button { font: inherit; cursor: pointer; }
+    .demo-btn { border: 0; border-radius: 999px; background: var(--ink); color: white; padding: 12px 20px; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
+    .demo-btn:hover { transform: translateY(-2px); background: #39433b; }
+    .demo-btn:focus-visible, .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    /* Gooey */
+    .gooey-stage { filter: url(#goo); }
+    .gooey-blob { width: 68px; height: 68px; border-radius: 50%; background: var(--accent); position: absolute; animation: gooey-drift 2.4s ease-in-out infinite alternate; }
+    .gooey-blob:nth-child(2) { background: #efad52; animation-delay: -.8s; }
+    @keyframes gooey-drift { from { transform: translateX(-38px) scale(.82); } to { transform: translateX(38px) scale(1.05); } }
+
+    /* Slide in */
+    .slide-box { background: var(--green); padding: 18px 24px; font-weight: 750; border-radius: 5px; animation: slide-in 1.5s cubic-bezier(.2,.75,.25,1) infinite alternate; }
+    @keyframes slide-in { from { transform: translateX(-90px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Spring pop */
+    .spring { background: var(--accent); color: white; padding: 16px 22px; border-radius: 8px; font-weight: 750; animation: spring-pop 1.5s cubic-bezier(.34,1.56,.64,1) infinite; }
+    @keyframes spring-pop { 0%,100% { transform: scale(.78); } 55% { transform: scale(1.12); } }
+
+    /* Stagger */
+    .stagger-row { display: flex; gap: 10px; }
+    .stagger-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); animation: stagger-bob .8s ease-in-out infinite alternate; }
+    .stagger-dot:nth-child(2) { animation-delay: .12s; background: #d98a56; }
+    .stagger-dot:nth-child(3) { animation-delay: .24s; background: #aab78d; }
+    .stagger-dot:nth-child(4) { animation-delay: .36s; background: #6e927b; }
+    @keyframes stagger-bob { to { transform: translateY(-24px); } }
+
+    /* Shared element */
+    .shared-stage { gap: 18px; }
+    .shared-card { width: 180px; height: 98px; border-radius: 8px; background: #e6e4db; position: relative; padding: 12px; transition: background .35s; }
+    .shared-card.expanded { background: #e4eee0; }
+    .shared-thumb { position: absolute; left: 12px; top: 12px; width: 42px; height: 42px; border-radius: 6px; background: var(--accent); transition: all .55s cubic-bezier(.2,.8,.2,1); }
+    .shared-card.expanded .shared-thumb { width: 68px; height: 68px; background: #709478; }
+    .shared-lines { position: absolute; left: 64px; top: 18px; font-size: 10px; font-weight: 700; line-height: 1.8; transition: all .35s; }
+    .shared-card.expanded .shared-lines { left: 90px; top: 22px; }
+    .shared-toggle { border: 1px solid var(--line); background: white; padding: 8px 12px; border-radius: 999px; font-size: 11px; }
+
+    /* Ripple */
+    .ripple-button { position: relative; overflow: hidden; isolation: isolate; border: 0; border-radius: 8px; background: #263b32; color: white; padding: 14px 22px; font-weight: 700; }
+    .ripple-wave { position: absolute; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.46); transform: scale(0); animation: ripple .65s ease-out; pointer-events: none; }
+    @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+    /* Path draw */
+    .path-svg { width: min(250px, 80%); overflow: visible; }
+    .path-svg path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 390; stroke-dashoffset: 390; animation: draw-path 2.4s ease-in-out infinite alternate; }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    /* Marquee */
+    .marquee { width: 100%; overflow: hidden; background: #252b25; color: #f5f1e8; padding: 15px 0; transform: rotate(-3deg); }
+    .marquee-track { display: flex; width: max-content; animation: marquee-scroll 11s linear infinite; }
+    .marquee span { white-space: nowrap; padding-right: 24px; font-size: 23px; font-weight: 800; letter-spacing: -.05em; }
+    .marquee em { color: #e88b63; font-style: normal; }
+    @keyframes marquee-scroll { to { transform: translateX(-50%); } }
+
+    /* Tilt */
+    .tilt-card { width: 150px; height: 102px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, #e7a979, #e65b3d); color: white; box-shadow: 0 18px 30px rgba(42,47,38,.2); font-weight: 800; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s ease-out; }
+    footer { margin-top: 22px; color: var(--muted); font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 680px) { .page { width: min(100% - 28px, 520px); padding-top: 32px; } header { display: block; } .intro { margin-top: 18px; } .grid { grid-template-columns: 1fr; } .card { min-height: 250px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/><feBlend in="SourceGraphic" in2="goo"/></filter></svg>
+  <main class="page">
+    <header>
+      <div><p class="eyebrow">Motion field / 02</p><h1>Small moves.<br>Big feeling.</h1></div>
+      <p class="intro">Sembilan studi animasi antarmuka. Coba tombol, gerakkan pointer, dan lihat bagaimana tiap detail merespons.</p>
+    </header>
+    <section class="grid" aria-label="Demo animasi UI">
+      <article class="card"><div class="card-head"><h2>Gooey</h2><span class="number">01 / BLEND</span></div><div class="stage gooey-stage"><i class="gooey-blob"></i><i class="gooey-blob"></i><span class="tag">FILTER + BLUR</span></div></article>
+      <article class="card"><div class="card-head"><h2>Slide in</h2><span class="number">02 / ENTER</span></div><div class="stage"><div class="slide-box">Masuk dengan halus</div><span class="tag">TRANSLATE + FADE</span></div></article>
+      <article class="card"><div class="card-head"><h2>Spring pop</h2><span class="number">03 / SPRING</span></div><div class="stage"><div class="spring">Pop!</div><span class="tag">OVERSHOOT EASING</span></div></article>
+      <article class="card"><div class="card-head"><h2>Stagger</h2><span class="number">04 / SEQUENCE</span></div><div class="stage"><div class="stagger-row" aria-label="Titik bergerak bergantian"><i class="stagger-dot"></i><i class="stagger-dot"></i><i class="stagger-dot"></i><i class="stagger-dot"></i></div><span class="tag">DELAYED CHILDREN</span></div></article>
+      <article class="card"><div class="card-head"><h2>Shared element</h2><span class="number">05 / TRANSITION</span></div><div class="stage shared-stage"><div class="shared-card" id="sharedCard"><i class="shared-thumb"></i><span class="shared-lines">FIELD NOTE<br>Open detail</span></div><button class="shared-toggle" id="sharedToggle" type="button" aria-pressed="false">Expand</button><span class="tag">ONE ELEMENT, TWO STATES</span></div></article>
+      <article class="card"><div class="card-head"><h2>Ripple</h2><span class="number">06 / FEEDBACK</span></div><div class="stage"><button class="ripple-button" type="button">Klik untuk ripple</button><span class="tag">POINTER OR TOUCH</span></div></article>
+      <article class="card"><div class="card-head"><h2>Path draw</h2><span class="number">07 / SVG</span></div><div class="stage"><svg class="path-svg" viewBox="0 0 250 90" role="img" aria-label="Garis animasi menggambar jalur"><path d="M8 70 C42 5 72 5 100 54 S154 98 181 40 S220 6 242 25"/></svg><span class="tag">STROKE DASH OFFSET</span></div></article>
+      <article class="card"><div class="card-head"><h2>Marquee</h2><span class="number">08 / LOOP</span></div><div class="stage"><div class="marquee" aria-label="Motion is a language"><div class="marquee-track" aria-hidden="true"><span>MOTION IS A LANGUAGE <em>✳</em> MAKE IT FEEL ALIVE <em>✳</em>&nbsp;</span><span>MOTION IS A LANGUAGE <em>✳</em> MAKE IT FEEL ALIVE <em>✳</em>&nbsp;</span></div></div><span class="tag">INFINITE HORIZONTAL LOOP</span></div></article>
+      <article class="card"><div class="card-head"><h2>Tilt</h2><span class="number">09 / DEPTH</span></div><div class="stage" id="tiltStage"><div class="tilt-card" id="tiltCard">Move your pointer</div><span class="tag">POINTER-BASED 3D</span></div></article>
+    </section>
+    <footer>CSS + sedikit JavaScript · mandiri, tanpa library eksternal · GitHub Pages ready</footer>
+  </main>
+  <script>
+    const sharedCard = document.querySelector('#sharedCard');
+    const sharedToggle = document.querySelector('#sharedToggle');
+    sharedToggle.addEventListener('click', () => {
+      const expanded = sharedCard.classList.toggle('expanded');
+      sharedToggle.textContent = expanded ? 'Collapse' : 'Expand';
+      sharedToggle.setAttribute('aria-pressed', String(expanded));
+    });
+
+    document.querySelector('.ripple-button').addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.5;
+      const wave = document.createElement('span');
+      wave.className = 'ripple-wave';
+      wave.style.width = wave.style.height = `${size}px`;
+      wave.style.left = `${event.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${event.clientY - rect.top - size / 2}px`;
+      button.append(wave);
+      wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    });
+
+    const tiltStage = document.querySelector('#tiltStage');
+    const tiltCard = document.querySelector('#tiltCard');
+    tiltStage.addEventListener('pointermove', (event) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      tiltCard.style.setProperty('--rx', `${-y * 18}deg`);
+      tiltCard.style.setProperty('--ry', `${x * 18}deg`);
+    });
+    tiltStage.addEventListener('pointerleave', () => {
+      tiltCard.style.setProperty('--rx', '0deg');
+      tiltCard.style.setProperty('--ry', '0deg');
+    });
+  </script>
+</body>
+</html>

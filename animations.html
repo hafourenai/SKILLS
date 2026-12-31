@@ -81,9 +81,7 @@
     /* Path draw */
     .path-demo { display: grid; justify-items: center; gap: 8px; }
     .path-svg { width: min(250px, 80%); overflow: visible; }
-    .path-svg path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--path-length, 390); stroke-dashoffset: var(--path-length, 390); }
-    .path-svg.is-drawing path { animation: draw-path 1.4s cubic-bezier(.45,0,.2,1) forwards; }
-    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+    .path-svg path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Marquee */
     .marquee { width: 100%; overflow: hidden; background: #252b25; color: #f5f1e8; padding: 15px 0; transform: rotate(-3deg); }
@@ -147,12 +145,29 @@
     const pathSvg = document.querySelector('#pathSvg');
     const path = pathSvg.querySelector('path');
     const pathLength = path.getTotalLength();
-    path.style.setProperty('--path-length', pathLength);
-    requestAnimationFrame(() => pathSvg.classList.add('is-drawing'));
-    document.querySelector('#pathReplay').addEventListener('click', () => {
-      pathSvg.classList.remove('is-drawing');
-      void pathSvg.offsetWidth;
-      pathSvg.classList.add('is-drawing');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pathAnimation;
+    path.style.strokeDasharray = `${pathLength}`;
+    path.style.strokeDashoffset = `${pathLength}`;
+    const drawPath = () => {
+      pathAnimation?.cancel();
+      if (reducedMotion.matches) {
+        path.style.strokeDashoffset = '0';
+        return;
+      }
+      path.style.strokeDashoffset = `${pathLength}`;
+      pathAnimation = path.animate(
+        [{ strokeDashoffset: pathLength }, { strokeDashoffset: 0 }],
+        { duration: 1400, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' }
+      );
+    };
+    requestAnimationFrame(drawPath);
+    document.querySelector('#pathReplay').addEventListener('click', drawPath);
+    reducedMotion.addEventListener?.('change', () => {
+      if (reducedMotion.matches) {
+        pathAnimation?.cancel();
+        path.style.strokeDashoffset = '0';
+      }
     });
 
     document.querySelector('.ripple-button').addEventListener('click', (event) => {
